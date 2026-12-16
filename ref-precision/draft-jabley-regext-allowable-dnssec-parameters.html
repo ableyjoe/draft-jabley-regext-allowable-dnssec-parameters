@@ -1551,11 +1551,11 @@ instead report the registry's rejection to its customer.<a href="#section-5.1-5"
         </h3>
 <p id="section-5.2-1">Registries and registrars <span class="bcp14">SHOULD</span> reject a <code>&lt;secDNS:alg&gt;</code> value
 unless its "Zone Signing" column in <span>[<a href="#DNSKEY-IANA" class="cite xref">DNSKEY-IANA</a>]</span> is "Y" and its
-"Use for DNSSEC Validation" column is not "<span class="bcp14">MUST NOT</span>". This allows
+"Use for DNSSEC Validation" column is not "MUST NOT". This allows
 the values reserved for private algorithms.<a href="#section-5.2-1" class="pilcrow">¶</a></p>
 <p id="section-5.2-2">Registries and registrars <span class="bcp14">SHOULD</span> reject a <code>&lt;secDNS:digestType&gt;</code>
 value unless its "Use for DNSSEC Validation" column in <span>[<a href="#DS-IANA" class="cite xref">DS-IANA</a>]</span>
-contains a requirement level other than "<span class="bcp14">MUST NOT</span>". This does not
+contains a requirement level other than "MUST NOT". This does not
 allow values reserved for private use (see <a href="#implementation" class="auto internal xref">Section 4</a> for
 discussion).<a href="#section-5.2-2" class="pilcrow">¶</a></p>
 <p id="section-5.2-3">These rules exclude values that are unassigned, cannot appear in
@@ -1644,13 +1644,13 @@ checks in <span><a href="https://rfc-editor.org/rfc/rfc10026#section-4" class="r
 <span><a href="https://rfc-editor.org/rfc/rfc10026#section-4.2.1" class="relref">Section 4.2.1</a> of [<a href="#RFC10026" class="cite xref">RFC10026</a>]</span>) require the parent to confirm that a
 DS RRset derived from CDS or CDNSKEY records would allow the child
 zone to be validated, using an algorithm and digest type whose "Use
-for DNSSEC Validation" requirement level is "<span class="bcp14">RECOMMENDED</span>" or "<span class="bcp14">MUST</span>".
-Since "<span class="bcp14">MUST</span>" is not a permitted value in that column
-(<span><a href="https://rfc-editor.org/rfc/rfc9904#section-2.2" class="relref">Section 2.2</a> of [<a href="#RFC9904" class="cite xref">RFC9904</a>]</span>), in practice this means "<span class="bcp14">RECOMMENDED</span>".<a href="#section-5.5.2-2" class="pilcrow">¶</a></p>
+for DNSSEC Validation" requirement level is "RECOMMENDED" or "MUST".
+Since "MUST" is not a permitted value in that column
+(<span><a href="https://rfc-editor.org/rfc/rfc9904#section-2.2" class="relref">Section 2.2</a> of [<a href="#RFC9904" class="cite xref">RFC9904</a>]</span>), in practice this means "RECOMMENDED".<a href="#section-5.5.2-2" class="pilcrow">¶</a></p>
 <p id="section-5.5.2-3">An algorithm or digest type assigned under the Specification
-Required policy has the value "<span class="bcp14">MAY</span>" in every column, and any other
+Required policy has the value "MAY" in every column, and any other
 value requires Standards Action (<span><a href="https://rfc-editor.org/rfc/rfc9904#section-2.2" class="relref">Section 2.2</a> of [<a href="#RFC9904" class="cite xref">RFC9904</a>]</span>). Newly
-assigned algorithms are therefore likely to start at "<span class="bcp14">MAY</span>". A DS
+assigned algorithms are therefore likely to start at "MAY". A DS
 RRset whose only algorithm has that requirement level therefore cannot be provisioned through CDS
 or CDNSKEY processing that follows <span>[<a href="#RFC10026" class="cite xref">RFC10026</a>]</span>. The same document
 notes that its checks need not be applied to DS data that are

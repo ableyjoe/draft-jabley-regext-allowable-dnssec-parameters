@@ -233,7 +233,7 @@ so needs an implementation of an algorithm used in the chain of
 trust it validates. By
 contrast, the algorithm number in DS data or in a key is carried as
 an opaque value: computing a key tag does not depend on the
-algorithm for any algorithm that {{deny}} admits.
+algorithm for any algorithm that {{deny}} allows.
 
 This document therefore distinguishes between two kinds of value:
 
@@ -292,12 +292,12 @@ report the registry's rejection to its customer.
 
 Registries and registrars SHOULD reject a `<secDNS:alg>` value unless
 its "Zone Signing" column in {{DNSKEY-IANA}} is "Y" and its "Use for
-DNSSEC Validation" column is not "MUST NOT". This admits the values
+DNSSEC Validation" column is not "MUST NOT". This allows the values
 reserved for private algorithms.
 
 Registries and registrars SHOULD reject a `<secDNS:digestType>` value
 unless its "Use for DNSSEC Validation" column in {{DS-IANA}} contains
-a requirement level other than "MUST NOT". This does not admit values
+a requirement level other than "MUST NOT". This does not allow values
 reserved for private use (see {{implementation}} for discussion).
 
 These rules exclude values that are unassigned, cannot appear in DS
@@ -526,7 +526,7 @@ def col(record, tag):
 
 def alg_ok(r):
     # "Zone Signing" is "Y" and "Use for DNSSEC Validation" is
-    # not "MUST NOT"; this admits the private algorithms
+    # not "MUST NOT"; this allows private algorithms
     return col(r, "signing") == "Y" and \
         col(r, "usevalid") != "MUST NOT"
 

@@ -19,7 +19,7 @@ def col(record, tag):
 
 def alg_ok(r):
     # "Zone Signing" is "Y" and "Use for DNSSEC Validation" is
-    # not "MUST NOT"; this admits the private algorithms
+    # not "MUST NOT"; this allows private algorithms
     return col(r, "signing") == "Y" and \
         col(r, "usevalid") != "MUST NOT"
 

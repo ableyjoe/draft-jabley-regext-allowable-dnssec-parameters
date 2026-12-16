@@ -288,6 +288,14 @@ instead report the registry's rejection to its customer.
 
 ## Values to Deny {#deny}
 
+<!-- Note to the RFC Editor and future authors: quoted requirement
+levels in this section and in the "CDS and CDNSKEY" section (such
+as "MUST NOT") name values in the IANA registries, not requirements
+of this document, and are deliberately not tagged as BCP 14 keywords.
+In the kramdown-rfc source their first letter is written as a numeric
+character reference so that the bcp14-tagged boilerplate leaves them
+alone. -->
+
 Registries and registrars SHOULD reject a `<secDNS:alg>` value
 unless its "Zone Signing" column in {{DNSKEY-IANA}} is "Y" and its
 "Use for DNSSEC Validation" column is not "&#77;UST NOT". This allows
@@ -361,6 +369,9 @@ recommendations in {{existing}}, {{current}} and {{publication}}
 apply in the same way as for the DS data interface.
 
 ### CDS and CDNSKEY {#cds}
+
+<!-- Quoted requirement levels below are IANA registry values, not
+BCP 14 keywords; see the note in the "Values to Deny" section. -->
 
 The processing of CDS and CDNSKEY records by a parent {{RFC7344}}
 {{RFC8078}} {{?RFC9615}} {{RFC9975}} is the subject of operational

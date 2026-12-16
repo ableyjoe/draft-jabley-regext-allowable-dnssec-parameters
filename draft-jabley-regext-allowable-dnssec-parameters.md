@@ -93,8 +93,8 @@ made once for many zones in many top-level domains, before any EPP
 transaction takes place. A DNS operator that cannot predict whether
 a registry will accept a new algorithm risks leaving zones stuck
 partway through an algorithm rollover, unable to retire the old
-algorithm because DS data for the new one was rejected. Where DS
-data is provisioned automatically, there may be nobody in a position
+algorithm because DS data for the new one were rejected. Where DS
+data are provisioned automatically, there may be nobody in a position
 to notice the rejection.
 
 Faced with this uncertainty, a DNS operator can use only algorithms
@@ -302,7 +302,7 @@ reserved for private use (see {{implementation}} for discussion).
 
 These rules exclude values that are unassigned, cannot appear in DS
 records, or are no longer expected to be validated. DS data
-containing such values provides no security benefit and could
+containing such values provide no security benefit and could
 suggest that a zone is protected when it is not, and rejecting them
 also catches errors in submitted data. The rules apply to the current
 contents of the IANA registries, which are expected to change over
@@ -312,7 +312,7 @@ time, not to a fixed snapshot of them.
 ## Existing DS Data {#existing}
 
 The contents of the IANA registries change over time, so DS data
-that was accepted in the past may later include values that
+that were accepted in the past may later include values that
 {{deny}} would exclude.
 
 Registries and registrars MUST NOT reject a request to remove DS
@@ -331,7 +331,7 @@ number would be rejected. A request to remove the existing DS data
 that specifies algorithm 1 is nevertheless accepted, and a request
 to update other data associated with the domain name, such as its
 name servers or contact information, is not rejected merely because
-that DS data is still present.
+those DS data are still present.
 
 ## Keeping Current {#current}
 
@@ -377,7 +377,7 @@ whose only algorithm has a lower requirement level, as is likely for
 a newly assigned algorithm, therefore cannot be provisioned through
 CDS or CDNSKEY processing that follows {{RFC10026}}. The same
 document notes that its checks need not be applied to DS data that
-is provisioned manually. The EPP DS data interface, and the
+are provisioned manually. The EPP DS data interface, and the
 recommendations in this document that apply to it, therefore remain
 the means by which DS data for such algorithms can be provisioned.
 

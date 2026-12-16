@@ -1305,8 +1305,8 @@ made once for many zones in many top-level domains, before any EPP
 transaction takes place. A DNS operator that cannot predict whether
 a registry will accept a new algorithm risks leaving zones stuck
 partway through an algorithm rollover, unable to retire the old
-algorithm because DS data for the new one was rejected. Where DS
-data is provisioned automatically, there may be nobody in a position
+algorithm because DS data for the new one were rejected. Where DS
+data are provisioned automatically, there may be nobody in a position
 to notice the rejection.<a href="#section-1-5" class="pilcrow">¶</a></p>
 <p id="section-1-6">Faced with this uncertainty, a DNS operator can use only algorithms
 that every relevant registry is known to accept, limiting registrants
@@ -1559,7 +1559,7 @@ a requirement level other than "<span class="bcp14">MUST NOT</span>". This does 
 reserved for private use (see <a href="#implementation" class="auto internal xref">Section 4</a> for discussion).<a href="#section-5.2-2" class="pilcrow">¶</a></p>
 <p id="section-5.2-3">These rules exclude values that are unassigned, cannot appear in DS
 records, or are no longer expected to be validated. DS data
-containing such values provides no security benefit and could
+containing such values provide no security benefit and could
 suggest that a zone is protected when it is not, and rejecting them
 also catches errors in submitted data. The rules apply to the current
 contents of the IANA registries, which are expected to change over
@@ -1572,7 +1572,7 @@ time, not to a fixed snapshot of them.<a href="#section-5.2-3" class="pilcrow">�
 <a href="#section-5.3" class="section-number selfRef">5.3. </a><a href="#name-existing-ds-data" class="section-name selfRef">Existing DS Data</a>
         </h3>
 <p id="section-5.3-1">The contents of the IANA registries change over time, so DS data
-that was accepted in the past may later include values that
+that were accepted in the past may later include values that
 <a href="#deny" class="auto internal xref">Section 5.2</a> would exclude.<a href="#section-5.3-1" class="pilcrow">¶</a></p>
 <p id="section-5.3-2">Registries and registrars <span class="bcp14">MUST NOT</span> reject a request to remove DS
 data on the grounds that it contains values that would be denied
@@ -1588,7 +1588,7 @@ number would be rejected. A request to remove the existing DS data
 that specifies algorithm 1 is nevertheless accepted, and a request
 to update other data associated with the domain name, such as its
 name servers or contact information, is not rejected merely because
-that DS data is still present.<a href="#section-5.3-4" class="pilcrow">¶</a></p>
+those DS data are still present.<a href="#section-5.3-4" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="current">
@@ -1647,7 +1647,7 @@ whose only algorithm has a lower requirement level, as is likely for
 a newly assigned algorithm, therefore cannot be provisioned through
 CDS or CDNSKEY processing that follows <span>[<a href="#RFC10026" class="cite xref">RFC10026</a>]</span>. The same
 document notes that its checks need not be applied to DS data that
-is provisioned manually. The EPP DS data interface, and the
+are provisioned manually. The EPP DS data interface, and the
 recommendations in this document that apply to it, therefore remain
 the means by which DS data for such algorithms can be provisioned.<a href="#section-5.5.2-2" class="pilcrow">¶</a></p>
 <p id="section-5.5.2-3">Where <span>[<a href="#RFC10026" class="cite xref">RFC10026</a>]</span> leaves a choice to the parent, for example in the

@@ -49,12 +49,12 @@ The Extensible Provisioning Protocol (EPP) is used to submit DNSSEC
 parameters for domain names to domain name registries. Registries
 and registrars often restrict the values they accept, and those
 restrictions vary from registry to registry. The resulting uncertainty
-makes it difficult for DNS operators to adopt new algorithms.  This
-document recommends that registries and registrars base their
-acceptance policies on the IANA registries for DNSSEC algorithms
-and digest types, and distinguishes between values that can be
-accepted without any local implementation, which are always to be
-accepted, and values that require the registry to implement something
+makes it difficult for DNS operators to adopt new algorithms.
+This document recommends that registries and registrars base their
+acceptance policies on the IANA registries for DNSSEC algorithms and
+digest types, and distinguishes between values that can be accepted
+without any local implementation, which are to be accepted unless
+denied, and values that require the registry to implement something
 first, which may be rejected until it has done so. It also describes
 how this policy relates to existing recommendations for CDS and
 CDNSKEY processing.
@@ -70,7 +70,7 @@ registrars to manage domain names in domain registries, and
 
 For a signed zone to have a secure delegation, DS data must be
 submitted to the parent registry, usually by a registrar using EPP.
-That data identifies the algorithm used to sign the zone and the
+Those data identify the algorithm used to sign the zone and the
 digest type used to construct the DS record. When the algorithm
 changes, new DS data must be submitted.
 
@@ -135,7 +135,7 @@ referred to as "IANA registries".
 {::boilerplate bcp14-tagged}
 
 
-# DNSSEC Parameters in EPP
+# Scope and DNSSEC Parameters in EPP
 
 This document is concerned with which DNSSEC algorithm and digest
 type values registries and registrars accept when DNSSEC parameters
@@ -194,7 +194,7 @@ between them.
 The DNSSEC information that a registry must manage on behalf of a
 registrar, and in turn on behalf of a registrant, is intended for
 publication in the DNS as a DS RRSet ({{Section 5 of !RFC4034}}).
-Each DS resource record includes the following fields:
+Each DS resource record includes the fields shown in {{ds-fields}}.
 
 | Field | Field width | Data type |
 |-------|-------------|-----------|
@@ -214,7 +214,7 @@ parties.
 Implementing a new digest type, by contrast, might well involve
 schema changes to accommodate a new digest length, together with
 changes to any code that checks digest lengths. For example, SHA-1
-{{RFC4034}} produces a 20-octet digest; SHA-256 {{?RFC4509}} GOST
+{{RFC4034}} produces a 20-octet digest; SHA-256 {{?RFC4509}}, GOST
 R 34.11-2012 {{?RFC9558}} and SM3/GB/T 32905-2016 {{?RFC9563}}
 produce a 32-octet digest; SHA-384 {{?RFC6605}} produces a digest
 that is 48 octets in size. Codepoints that correspond to private-use
@@ -315,15 +315,15 @@ that were accepted in the past may later include values that {{deny}}
 would exclude.
 
 Registries and registrars MUST NOT reject a request to remove DS
-data on the grounds that it contains values that would be denied
+data on the grounds that they contain values that would be denied
 under {{deny}}.
 
 Registries and registrars SHOULD NOT reject an otherwise acceptable
-request on the grounds that DS data already associated with the
-domain name contains values that would be denied under {{deny}}.
+request on the grounds that DS data already associated with the domain
+name contain values that would be denied under {{deny}}.
 
 For example, suppose DS data specifying DNSSEC algorithm 1 (RSA/MD5)
-was associated with the domain name EXAMPLE.ORG at a time when that
+were associated with the domain name EXAMPLE.ORG at a time when that
 algorithm was acceptable. Algorithm 1 is now excluded by {{deny}},
 so a request to add further DS data with that algorithm number would
 be rejected. A request to remove the existing DS data that specifies
@@ -450,10 +450,10 @@ private algorithm values (253 and 254) in {{DNSKEY-IANA}}.
 A validator may accept any valid chain of trust from the parent to
 the child, regardless of what other algorithms are present ({{Section
 5.11 of RFC6840}}). The security of a signed delegation is therefore
-limited by the weakest algorithm and digest type in its DS data
-that validators still accept. Publishing DS data that uses a weak
-algorithm or digest type alongside DS data that uses a strong one
-does not preserve the strength of the stronger combination.
+limited by the weakest algorithm and digest type in its DS data that
+validators still accept. Publishing DS data that use a weak algorithm
+or digest type alongside DS data that use a strong one does not
+preserve the strength of the stronger combination.
 
 The values denied in {{deny}} add no assurance. Values that are
 deprecated for signing or delegation but are still validated represent
@@ -594,20 +594,19 @@ using the machine interface to the relevant IANA registries.
 
 Added a section on implementation decisions, and discussion on the
 relative simplicity of managing allowlists for algorithm numbers
-vs. digest types, given the potential implications of different
-digest sizes on (e.g.) database schemas. Correspondingly, tightened
-the restrictions around private-use digest types and reflected that
-change in the recommendations in the example script. Extended the
-scope to the EPP key data interface, and reorganised the recommendations
-around a single principle: values that need no local implementation
-MUST be accepted, and values that do (new digest types, digests
-computed from keys) MAY be rejected until the registry has implemented
-them. Described the relationship with CDS/CDNSKEY processing and
-RFC 10026, which this document does not modify, and why the EPP DS
-data interface remains the route for newly assigned algorithms.
-Removed the arbitrary targets for implementing changes and replaced
-with text that reflects intent. Added an example to {{existing}}
-in the hope that it is now clearer.
+vs. digest types, given the potential implications of different digest
+sizes on (e.g.) database schemas. Correspondingly, tightened the
+restrictions around private-use digest types and reflected that change
+in the recommendations in the example script. Extended the scope to
+the EPP key data interface, and reorganised the recommendations around
+a single principle: values that need no local implementation MUST be
+accepted, and values that do (e.g. new digest types) MAY be rejected
+until the registry has implemented them. Described the relationship
+with CDS/CDNSKEY processing and RFC 10026, which this document does not
+modify, and why the EPP DS data interface remains the route for newly
+assigned algorithms.  Removed the arbitrary targets for implementing
+changes and replaced with text that reflects intent. Added an example
+to {{existing}} in the hope that it is now clearer.
 
 
 # Acknowledgments

@@ -54,10 +54,10 @@ document recommends that registries and registrars base their
 acceptance policies on the IANA registries for DNSSEC algorithms
 and digest types, and distinguishes between values that can be
 accepted without any local implementation, which are always to be
-accepted, and values that require the registry to implement
-something first, which may be rejected until it has done so. It
-also describes how this policy relates to existing recommendations
-for CDS and CDNSKEY processing.
+accepted, and values that require the registry to implement something
+first, which may be rejected until it has done so. It also describes
+how this policy relates to existing recommendations for CDS and
+CDNSKEY processing.
 
 --- middle
 
@@ -77,8 +77,8 @@ changes, new DS data must be submitted.
 Guidance on suitable algorithms changes over time. Advances in
 cryptanalysis weaken existing algorithms, and new algorithms are
 being developed, for example to resist cryptanalysis by quantum
-computers. Each new algorithm or digest type specified for DNSSEC is
-assigned a new codepoint, and following current guidance is only
+computers. Each new algorithm or digest type specified for DNSSEC
+is assigned a new codepoint, and following current guidance is only
 possible if registries and registrars accept those codepoints.
 
 Registries and registrars often constrain the values they accept
@@ -99,12 +99,12 @@ to notice the rejection.
 
 Faced with this uncertainty, a DNS operator can use only algorithms
 that every relevant registry is known to accept, limiting registrants
-to what the most conservative registry allows. Alternatively, it can
-sign only zones whose registries have known policies, or not sign
-zones at all. DNSSEC deployment faces many obstacles, most of which
-are outside the scope of this document. Unpredictable registry policy
-is one of them, and removing it is a modest but real reduction in the
-friction associated with deploying DNSSEC.
+to what the most conservative registry allows. Alternatively, it
+can sign only zones whose registries have known policies, or not
+sign zones at all. DNSSEC deployment faces many obstacles, most of
+which are outside the scope of this document. Unpredictable registry
+policy is one of them, and removing it is a modest but real reduction
+in the friction associated with deploying DNSSEC.
 
 The IANA registries {{DNSKEY-IANA}} and {{DS-IANA}} already record
 which values are suitable for use with DNSSEC, and are updated as
@@ -114,14 +114,13 @@ which algorithms will be accepted, and newly assigned algorithms
 become usable across registries at approximately the same time.
 
 This document recommends a consistent and liberal policy, based on
-those IANA registries, for the DNSSEC parameters that registries and
-registrars accept in EPP, and describes how that policy relates to
-existing recommendations for CDS and CDNSKEY processing
-{{?RFC7344}} {{?RFC8078}}. The policy rests on a single
-principle: a value that a registry can accept without implementing
-anything new is accepted, and a value that would require the
-registry to implement something it has not yet implemented may be
-rejected until it has.
+those IANA registries, for the DNSSEC parameters that registries
+and registrars accept in EPP, and describes how that policy relates
+to existing recommendations for CDS and CDNSKEY processing {{?RFC7344}}
+{{?RFC8078}}. The policy rests on a single principle: a value that
+a registry can accept without implementing anything new is accepted,
+and a value that would require the registry to implement something
+it has not yet implemented may be rejected until it has.
 
 
 # Conventions and Definitions
@@ -140,14 +139,13 @@ referred to as "IANA registries".
 
 This document is concerned with which DNSSEC algorithm and digest
 type values registries and registrars accept when DNSSEC parameters
-for a delegation are provisioned. Its primary concern is the DS data
-interface of EPP, described below. {{mechanisms}} applies the same
-principles to the key data interface described in
-{{Section 4.2 of RFC5910}}, and describes how they relate to CDS and
-CDNSKEY processing, for which operational recommendations already
-exist in {{?RFC10026}}. This document does not change the
-contents of the IANA registries or the requirement levels they
-record.
+for a delegation are provisioned. Its primary concern is the DS
+data interface of EPP, described below. {{mechanisms}} applies the
+same principles to the key data interface described in {{Section
+4.2 of RFC5910}}, and describes how they relate to CDS and CDNSKEY
+processing, for which operational recommendations already exist in
+{{?RFC10026}}. This document does not change the contents of the
+IANA registries or the requirement levels they record.
 
 {{Section 4.1 of !RFC5910}} defines two child elements of the
 `<secDNS:dsData>` element that are relevant to this document:
@@ -159,10 +157,10 @@ record.
   the digest, as described in {{Section 5.1.3 of !RFC4034}}.
 
 Values for these elements are drawn from the IANA registries
-{{DNSKEY-IANA}} and {{DS-IANA}} respectively. Following
-{{!RFC9904}}, those IANA registries are the canonical source of
-requirement levels for each value, and those requirement levels are
-expected to change over time.
+{{DNSKEY-IANA}} and {{DS-IANA}} respectively. Following {{!RFC9904}},
+those IANA registries are the canonical source of requirement levels
+for each value, and those requirement levels are expected to change
+over time.
 
 This document refers to the following columns in {{DNSKEY-IANA}}:
 
@@ -207,33 +205,33 @@ Each DS resource record includes the following fields:
 
 Implementing a new algorithm in an existing registry database is,
 in principle, a straightforward exercise in allowing a new value
-for an existing, fixed-width field. Even values that correspond
-to private-use algorithms are practical to support, e.g. to
-facilitate some private requirements shared by a registrant and
-their relying parties.
+for an existing, fixed-width field. Even values that correspond to
+private-use algorithms are practical to support, e.g. to facilitate
+some private requirements shared by a registrant and their relying
+parties.
 
 Implementing a new digest type, by contrast, might well involve
 schema changes to accommodate a new digest length, together with
 changes to any code that checks digest lengths. For example, SHA-1
-{{RFC4034}} produces a 20-octet digest; SHA-256 {{?RFC4509}} GOST R 34.11-2012
-{{?RFC9558}} and SM3/GB/T 32905-2016 {{?RFC9563}} produce a 32-octet
-digest; SHA-384 {{?RFC6605}} produces a digest that is 48 octets in
-size. Codepoints that correspond to private-use digest types cannot
-be reliably accepted, since the requirements for storing digest
-values from unknown functions can never be known with confidence.
+{{RFC4034}} produces a 20-octet digest; SHA-256 {{?RFC4509}} GOST
+R 34.11-2012 {{?RFC9558}} and SM3/GB/T 32905-2016 {{?RFC9563}}
+produce a 32-octet digest; SHA-384 {{?RFC6605}} produces a digest
+that is 48 octets in size. Codepoints that correspond to private-use
+digest types cannot be reliably accepted, since the requirements
+for storing digest values from unknown functions can never be known
+with confidence.
 
-Some interfaces also require a registry to compute something
-itself. Where DNSSEC parameters are supplied as keys rather than as
-DS data, as with the EPP key data interface or CDNSKEY, the registry
-computes the digest, and so needs an implementation of the digest
-type it uses. Where DNSSEC parameters are taken from CDS or CDNSKEY
-records published in the child zone, the registry validates those
-records ({{Section 4.1 of RFC7344}}, {{Section 3 of ?RFC9975}}), and
-so needs an implementation of an algorithm used in the chain of
-trust it validates. By
-contrast, the algorithm number in DS data or in a key is carried as
-an opaque value: computing a key tag does not depend on the
-algorithm for any algorithm that {{deny}} allows.
+Some interfaces also require a registry to compute something itself.
+Where DNSSEC parameters are supplied as keys rather than as DS data,
+as with the EPP key data interface or CDNSKEY, the registry computes
+the digest, and so needs an implementation of the digest type it
+uses. Where DNSSEC parameters are taken from CDS or CDNSKEY records
+published in the child zone, the registry validates those records
+({{Section 4.1 of RFC7344}}, {{Section 3 of ?RFC9975}}), and so
+needs an implementation of an algorithm used in the chain of trust
+it validates. By contrast, the algorithm number in DS data or in a
+key is carried as an opaque value: computing a key tag does not
+depend on the algorithm for any algorithm that {{deny}} allows.
 
 This document therefore distinguishes between two kinds of value:
 
@@ -245,8 +243,8 @@ This document therefore distinguishes between two kinds of value:
   compute, or an algorithm it needs to validate CDS or CDNSKEY
   records.
 
-The recommendations in {{recommendations}} require the first kind to
-be accepted, and allow the second kind to be rejected until the
+The recommendations in {{recommendations}} require the first kind
+to be accepted, and allow the second kind to be rejected until the
 necessary implementation work has been done. In this document, a
 registry or registrar "supports" a digest type or algorithm for a
 particular interface if it has done whatever implementation work
@@ -264,11 +262,10 @@ MUST NOT reject an algorithm value because they do not themselves
 implement the corresponding algorithm: accepting DS data for it
 requires no implementation work.
 
-A validator that does not support the algorithm or digest
-type specified in a DS record disregards that record
-({{Section 5.2 of !RFC4035}}, {{Section 5.2 of !RFC6840}}), so
-accepting such values cannot cause validation failures for the zone
-concerned.
+A validator that does not support the algorithm or digest type
+specified in a DS record disregards that record ({{Section 5.2 of
+!RFC4035}}, {{Section 5.2 of !RFC6840}}), so accepting such values
+cannot cause validation failures for the zone concerned.
 
 Registries and registrars SHOULD accept any `<secDNS:digestType>`
 value that is not excluded by {{deny}}. They MAY reject a digest
@@ -279,32 +276,33 @@ policy ({{publication}}) and SHOULD add support as described in
 
 Registries and registrars SHOULD NOT reject values on any other
 basis. For a registrar, this applies to values received from
-registrants and DNS operators through whatever interface the
-registrar provides.
+registrants and DNS operators through whatever interface the registrar
+provides.
 
-A registrar SHOULD NOT apply restrictions beyond those applied by the
-registry for the domain name concerned. A registrar is not expected
-to accept a value that the registry would reject, and can instead
-report the registry's rejection to its customer.
+A registrar SHOULD NOT apply restrictions beyond those applied by
+the registry for the domain name concerned. A registrar is not
+expected to accept a value that the registry would reject, and can
+instead report the registry's rejection to its customer.
 
 
 ## Values to Deny {#deny}
 
-Registries and registrars SHOULD reject a `<secDNS:alg>` value unless
-its "Zone Signing" column in {{DNSKEY-IANA}} is "Y" and its "Use for
-DNSSEC Validation" column is not "MUST NOT". This allows the values
-reserved for private algorithms.
+Registries and registrars SHOULD reject a `<secDNS:alg>` value
+unless its "Zone Signing" column in {{DNSKEY-IANA}} is "Y" and its
+"Use for DNSSEC Validation" column is not "MUST NOT". This allows
+the values reserved for private algorithms.
 
-Registries and registrars SHOULD reject a `<secDNS:digestType>` value
-unless its "Use for DNSSEC Validation" column in {{DS-IANA}} contains
-a requirement level other than "MUST NOT". This does not allow values
-reserved for private use (see {{implementation}} for discussion).
+Registries and registrars SHOULD reject a `<secDNS:digestType>`
+value unless its "Use for DNSSEC Validation" column in {{DS-IANA}}
+contains a requirement level other than "MUST NOT". This does not
+allow values reserved for private use (see {{implementation}} for
+discussion).
 
-These rules exclude values that are unassigned, cannot appear in DS
-records, or are no longer expected to be validated. DS data
-containing such values provide no security benefit and could
-suggest that a zone is protected when it is not, and rejecting them
-also catches errors in submitted data. The rules apply to the current
+These rules exclude values that are unassigned, cannot appear in
+DS records, or are no longer expected to be validated. DS data
+containing such values provide no security benefit and could suggest
+that a zone is protected when it is not, and rejecting them also
+catches errors in submitted data. The rules apply to the current
 contents of the IANA registries, which are expected to change over
 time, not to a fixed snapshot of them.
 
@@ -312,8 +310,8 @@ time, not to a fixed snapshot of them.
 ## Existing DS Data {#existing}
 
 The contents of the IANA registries change over time, so DS data
-that were accepted in the past may later include values that
-{{deny}} would exclude.
+that were accepted in the past may later include values that {{deny}}
+would exclude.
 
 Registries and registrars MUST NOT reject a request to remove DS
 data on the grounds that it contains values that would be denied
@@ -323,24 +321,24 @@ Registries and registrars SHOULD NOT reject an otherwise acceptable
 request on the grounds that DS data already associated with the
 domain name contains values that would be denied under {{deny}}.
 
-For example, suppose DS data specifying DNSSEC algorithm 1
-(RSA/MD5) was associated with the domain name EXAMPLE.ORG at a time
-when that algorithm was acceptable. Algorithm 1 is now excluded by
-{{deny}}, so a request to add further DS data with that algorithm
-number would be rejected. A request to remove the existing DS data
-that specifies algorithm 1 is nevertheless accepted, and a request
-to update other data associated with the domain name, such as its
-name servers or contact information, is not rejected merely because
-those DS data are still present.
+For example, suppose DS data specifying DNSSEC algorithm 1 (RSA/MD5)
+was associated with the domain name EXAMPLE.ORG at a time when that
+algorithm was acceptable. Algorithm 1 is now excluded by {{deny}},
+so a request to add further DS data with that algorithm number would
+be rejected. A request to remove the existing DS data that specifies
+algorithm 1 is nevertheless accepted, and a request to update other
+data associated with the domain name, such as its name servers or
+contact information, is not rejected merely because those DS data
+are still present.
 
 ## Keeping Current {#current}
 
 Registries and registrars SHOULD reflect changes to {{DNSKEY-IANA}}
 and {{DS-IANA}} in their acceptance policy as soon as is reasonably
 practicable, and in any event without undue delay. For values that
-can be accepted without implementation work, this means updating an
-allowlist. For values that cannot, such as a newly assigned digest
-type, it means doing that work.
+can be accepted without implementation work, this means updating
+an allowlist. For values that cannot, such as a newly assigned
+digest type, it means doing that work.
 
 An example script which generates an allowlist directly from the
 IANA registries can be found in {{generator}}. An operator could
@@ -354,59 +352,60 @@ production.
 
 Where DNSSEC parameters are supplied as keys using the EPP key data
 interface ({{Section 4.2 of RFC5910}}), the registry chooses the
-digest type and computes the digest itself, using a digest type that
-it supports. The algorithm value is treated in the same way as
-`<secDNS:alg>` in {{default}} and {{deny}}, and MUST NOT be rejected
-because the registry does not implement the algorithm. The
+digest type and computes the digest itself, using a digest type
+that it supports. The algorithm value is treated in the same way
+as `<secDNS:alg>` in {{default}} and {{deny}}, and MUST NOT be
+rejected because the registry does not implement the algorithm. The
 recommendations in {{existing}}, {{current}} and {{publication}}
 apply in the same way as for the DS data interface.
 
 ### CDS and CDNSKEY {#cds}
 
-The processing of CDS and CDNSKEY records by a parent
-{{RFC7344}} {{RFC8078}} {{?RFC9615}} {{RFC9975}} is the subject of
-operational recommendations in {{RFC10026}}. This document does not
-modify those recommendations, and in particular does not relax the
-acceptance checks in {{Section 4 of RFC10026}}.
+The processing of CDS and CDNSKEY records by a parent {{RFC7344}}
+{{RFC8078}} {{?RFC9615}} {{RFC9975}} is the subject of operational
+recommendations in {{RFC10026}}. This document does not modify those
+recommendations, and in particular does not relax the acceptance
+checks in {{Section 4 of RFC10026}}.
 
 Those checks require the parent to confirm that a DS RRset derived
 from CDS or CDNSKEY records would allow the child zone to be
 validated, using an algorithm and digest type whose "Use for DNSSEC
 Validation" requirement level is "RECOMMENDED" or "MUST". A DS RRset
-whose only algorithm has a lower requirement level, as is likely for
-a newly assigned algorithm, therefore cannot be provisioned through
-CDS or CDNSKEY processing that follows {{RFC10026}}. The same
-document notes that its checks need not be applied to DS data that
-are provisioned manually. The EPP DS data interface, and the
+whose only algorithm has a lower requirement level, as is likely
+for a newly assigned algorithm, therefore cannot be provisioned
+through CDS or CDNSKEY processing that follows {{RFC10026}}. The
+same document notes that its checks need not be applied to DS data
+that are provisioned manually. The EPP DS data interface, and the
 recommendations in this document that apply to it, therefore remain
 the means by which DS data for such algorithms can be provisioned.
 
-Where {{RFC10026}} leaves a choice to the parent, for example in the
-choice of digest types to publish when computing DS records from
-CDNSKEY records, registries SHOULD make that choice consistently with
-{{default}} and {{deny}}. A registry SHOULD NOT decline to act on
-CDS or CDNSKEY records solely because they also refer to an
-algorithm that it does not support, where the checks in
-{{RFC10026}} can be satisfied using one that it does. This is the
-situation during an algorithm rollover.
+Where {{RFC10026}} leaves a choice to the parent, for example in
+the choice of digest types to publish when computing DS records
+from CDNSKEY records, registries SHOULD make that choice consistently
+with {{default}} and {{deny}}. A registry SHOULD NOT decline to act
+on CDS or CDNSKEY records solely because they also refer to an
+algorithm that it does not support, where the checks in {{RFC10026}}
+can be satisfied using one that it does. This is the situation
+during an algorithm rollover.
 
 ### Consistency Between Mechanisms
 
 The set of values that a registry accepts can legitimately differ
 between mechanisms, but only to the extent that a mechanism requires
-implementation work that the registry has not yet done, or is
-subject to the additional checks in {{RFC10026}}.
+implementation work that the registry has not yet done, or is subject
+to the additional checks in {{RFC10026}}.
 
 ## Publication {#publication}
 
 Registries and registrars SHOULD publish their policy for accepting
 DNSSEC parameters, for each mechanism through which they accept
 them and including any digest types or algorithms that they do not
-yet support, at a stable and publicly accessible location, so that registrants and DNS
-operators can make informed choices. The published policy SHOULD
-state whether it follows this document and SHOULD describe any
-respect in which it does not. For registries that publish a DNSSEC
-Practice Statement {{?RFC6841}}, that document is a suitable location.
+yet support, at a stable and publicly accessible location, so that
+registrants and DNS operators can make informed choices. The published
+policy SHOULD state whether it follows this document and SHOULD
+describe any respect in which it does not. For registries that
+publish a DNSSEC Practice Statement {{?RFC6841}}, that document is
+a suitable location.
 
 
 # Operational Considerations {#operational}
@@ -431,13 +430,13 @@ values, that they and some validators may not implement.
 
 A validator that does not support the algorithm specified in a DS
 record, or that does not support its digest type, disregards that
-record ({{Section 5.2 of RFC4035}}, {{Section 5.2 of !RFC6840}}). If
-no remaining DS record for a delegation uses a supported algorithm
+record ({{Section 5.2 of RFC4035}}, {{Section 5.2 of !RFC6840}}).
+If no remaining DS record for a delegation uses a supported algorithm
 and digest type, the validator treats the child zone as unsigned.
-Accepting such values therefore cannot cause a validator to treat a
-correctly signed zone as bogus. The worst outcome is that the zone
-is unsigned from the point of view of validators that lack support.
-This is no worse than if the DS data had been rejected.
+Accepting such values therefore cannot cause a validator to treat
+a correctly signed zone as bogus. The worst outcome is that the
+zone is unsigned from the point of view of validators that lack
+support.  This is no worse than if the DS data had been rejected.
 
 Registrants and DNS operators who submit DS data using only algorithms
 that are not yet widely supported should understand that their zones
@@ -448,12 +447,12 @@ private algorithm values (253 and 254) in {{DNSKEY-IANA}}.
 ## Weak Algorithms and Digest Types
 
 A validator may accept any valid chain of trust from the parent to
-the child, regardless of what other algorithms are present
-({{Section 5.11 of RFC6840}}). The security of a signed delegation is
-therefore limited by the weakest algorithm and digest type in its DS
-data that validators still accept. Publishing DS data that uses a
-weak algorithm or digest type alongside DS data that uses a strong
-one does not preserve the strength of the stronger combination.
+the child, regardless of what other algorithms are present ({{Section
+5.11 of RFC6840}}). The security of a signed delegation is therefore
+limited by the weakest algorithm and digest type in its DS data
+that validators still accept. Publishing DS data that uses a weak
+algorithm or digest type alongside DS data that uses a strong one
+does not preserve the strength of the stronger combination.
 
 The values denied in {{deny}} add no assurance. Values that are
 deprecated for signing or delegation but are still validated represent
@@ -466,12 +465,12 @@ and the zones beneath it.
 
 ## Unauthorised Changes
 
-An attacker who can submit DS data for a domain name, for example by
-compromising a registrant's account at a registrar, could submit DS
-data containing arbitrary values. Accepting a wider range of values
-does not materially change the impact of such an attack. An attacker
-with that access could already remove the DS data or change the
-delegation itself.
+An attacker who can submit DS data for a domain name, for example
+by compromising a registrant's account at a registrar, could submit
+DS data containing arbitrary values. Accepting a wider range of
+values does not materially change the impact of such an attack. An
+attacker with that access could already remove the DS data or change
+the delegation itself.
 
 
 ## Algorithm Agility
@@ -598,17 +597,16 @@ vs. digest types, given the potential implications of different
 digest sizes on (e.g.) database schemas. Correspondingly, tightened
 the restrictions around private-use digest types and reflected that
 change in the recommendations in the example script. Extended the
-scope to the EPP key data interface, and reorganised the
-recommendations around a single principle: values that need no local
-implementation MUST be accepted, and values that do (new digest
-types, digests computed from keys) MAY be rejected until the
-registry has implemented them. Described the relationship with
-CDS/CDNSKEY processing and RFC 10026, which this document does not
-modify, and why the EPP DS data interface remains the route for
-newly assigned algorithms. Removed the
-arbitrary targets for implementing changes and replaced with text
-that reflects intent. Added an example to {{existing}} in the hope
-that it is now clearer.
+scope to the EPP key data interface, and reorganised the recommendations
+around a single principle: values that need no local implementation
+MUST be accepted, and values that do (new digest types, digests
+computed from keys) MAY be rejected until the registry has implemented
+them. Described the relationship with CDS/CDNSKEY processing and
+RFC 10026, which this document does not modify, and why the EPP DS
+data interface remains the route for newly assigned algorithms.
+Removed the arbitrary targets for implementing changes and replaced
+with text that reflects intent. Added an example to {{existing}}
+in the hope that it is now clearer.
 
 
 # Acknowledgments

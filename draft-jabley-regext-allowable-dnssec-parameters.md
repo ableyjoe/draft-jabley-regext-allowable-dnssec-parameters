@@ -290,12 +290,12 @@ instead report the registry's rejection to its customer.
 
 Registries and registrars SHOULD reject a `<secDNS:alg>` value
 unless its "Zone Signing" column in {{DNSKEY-IANA}} is "Y" and its
-"Use for DNSSEC Validation" column is not "MUST NOT". This allows
+"Use for DNSSEC Validation" column is not "&#77;UST NOT". This allows
 the values reserved for private algorithms.
 
 Registries and registrars SHOULD reject a `<secDNS:digestType>`
 value unless its "Use for DNSSEC Validation" column in {{DS-IANA}}
-contains a requirement level other than "MUST NOT". This does not
+contains a requirement level other than "&#77;UST NOT". This does not
 allow values reserved for private use (see {{implementation}} for
 discussion).
 
@@ -372,14 +372,14 @@ Those checks ({{Section 4.1 of RFC10026}}, item 1b, and
 {{Section 4.2.1 of RFC10026}}) require the parent to confirm that a
 DS RRset derived from CDS or CDNSKEY records would allow the child
 zone to be validated, using an algorithm and digest type whose "Use
-for DNSSEC Validation" requirement level is "RECOMMENDED" or "MUST".
-Since "MUST" is not a permitted value in that column
-({{Section 2.2 of RFC9904}}), in practice this means "RECOMMENDED".
+for DNSSEC Validation" requirement level is "&#82;ECOMMENDED" or "&#77;UST".
+Since "&#77;UST" is not a permitted value in that column
+({{Section 2.2 of RFC9904}}), in practice this means "&#82;ECOMMENDED".
 
 An algorithm or digest type assigned under the Specification
-Required policy has the value "MAY" in every column, and any other
+Required policy has the value "&#77;AY" in every column, and any other
 value requires Standards Action ({{Section 2.2 of RFC9904}}). Newly
-assigned algorithms are therefore likely to start at "MAY". A DS
+assigned algorithms are therefore likely to start at "&#77;AY". A DS
 RRset whose only algorithm has that requirement level therefore cannot be provisioned through CDS
 or CDNSKEY processing that follows {{RFC10026}}. The same document
 notes that its checks need not be applied to DS data that are

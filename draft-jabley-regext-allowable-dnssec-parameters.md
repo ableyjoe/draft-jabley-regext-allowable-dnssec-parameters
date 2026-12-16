@@ -424,7 +424,7 @@ it with the one it has deployed, for example in order to follow
 #
 # Print allowlists for the EPP <secDNS:alg> and <secDNS:digestType>
 # elements, derived from the current contents of the IANA
-# registries as described in Section 4.2 of
+# registries as described in Section 5.2 of
 # draft-jabley-regext-allowable-dnssec-parameters.
 
 import json

@@ -186,7 +186,7 @@ between them.
 
 The DNSSEC information that a registry must manage on behalf of a
 registrar, and in turn on behalf of a registrant, is intended for
-publication in the DNS as a DS RRSet {{Section 5 of !RFC4035}}.
+publication in the DNS as a DS RRSet {{Section 5 of !RFC4034}}.
 Each DS resource record includes the following fields:
 
 | Field | Field width | Data type |
@@ -204,7 +204,7 @@ their relying parties.
 
 Implementing a new digest type, by contrast, might well involve
 schema changes to accommodate the range of possible values for a
-new digest type. For example, SHA-256 {{RFC4059}} GOST R 34.11-2012
+new digest type. For example, SHA-256 {{RFC4509}} GOST R 34.11-2012
 {{RFC9558}} and SM3/GB/T 32905-2016 {{RFC9563}} produce a 32-octet
 digest; SHA-384 {{RFC6605}} produces a digest that is 48 octets in
 size. Codepoints that correspond to private-use digest types cannot

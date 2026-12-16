@@ -55,9 +55,9 @@ acceptance policies on the IANA registries for DNSSEC algorithms
 and digest types, and distinguishes between values that can be
 accepted without any local implementation, which are always to be
 accepted, and values that require the registry to implement
-something first, which may be rejected until it has done so. The
-same policy applies to DNSSEC parameters received using other
-mechanisms, such as CDS and CDNSKEY.
+something first, which may be rejected until it has done so. It
+also describes how this policy relates to existing recommendations
+for CDS and CDNSKEY processing.
 
 --- middle
 
@@ -115,8 +115,9 @@ become usable across registries at approximately the same time.
 
 This document recommends a consistent and liberal policy, based on
 those IANA registries, for the DNSSEC parameters that registries and
-registrars accept in EPP and through other mechanisms such as CDS
-and CDNSKEY {{!RFC7344}} {{!RFC8078}}. The policy rests on a single
+registrars accept in EPP, and describes how that policy relates to
+existing recommendations for CDS and CDNSKEY processing
+{{?RFC7344}} {{?RFC8078}}. The policy rests on a single
 principle: a value that a registry can accept without implementing
 anything new is accepted, and a value that would require the
 registry to implement something it has not yet implemented may be
@@ -142,8 +143,9 @@ type values registries and registrars accept when DNSSEC parameters
 for a delegation are provisioned. Its primary concern is the DS data
 interface of EPP, described below. {{mechanisms}} applies the same
 principles to the key data interface described in
-{{Section 4.2 of RFC5910}} and to CDS and CDNSKEY processing
-{{RFC7344}} {{RFC8078}}. This document does not change the
+{{Section 4.2 of RFC5910}}, and describes how they relate to CDS and
+CDNSKEY processing, for which operational recommendations already
+exist in {{?RFC10026}}. This document does not change the
 contents of the IANA registries or the requirement levels they
 record.
 
@@ -226,8 +228,9 @@ DS data, as with the EPP key data interface or CDNSKEY, the registry
 computes the digest, and so needs an implementation of the digest
 type it uses. Where DNSSEC parameters are taken from CDS or CDNSKEY
 records published in the child zone, the registry validates those
-records ({{Section 4.1 of RFC7344}}), and so needs an implementation
-of an algorithm used in the chain of trust it validates. By
+records ({{Section 4.1 of RFC7344}}, {{Section 3 of ?RFC9975}}), and
+so needs an implementation of an algorithm used in the chain of
+trust it validates. By
 contrast, the algorithm number in DS data or in a key is carried as
 an opaque value: computing a key tag does not depend on the
 algorithm for any algorithm that {{deny}} admits.
@@ -347,39 +350,52 @@ production.
 
 ## Other Mechanisms {#mechanisms}
 
-Registries and registrars may receive DNSSEC parameters through
-mechanisms other than the EPP DS data interface, such as the EPP key
-data interface ({{Section 4.2 of RFC5910}}) or CDS and CDNSKEY
-records published in the child zone {{RFC7344}} {{RFC8078}}. The
-recommendations in {{default}}, {{deny}}, {{existing}} and
-{{current}} apply to those mechanisms too. A value that would be
-accepted through the EPP DS data interface MUST NOT be rejected
-through another mechanism, except where that mechanism requires an
-implementation that the registry or registrar does not have:
+### EPP Key Data Interface
 
-* CDS records carry DS data, and are treated in the same way as the
-  EPP DS data interface.
+Where DNSSEC parameters are supplied as keys using the EPP key data
+interface ({{Section 4.2 of RFC5910}}), the registry chooses the
+digest type and computes the digest itself, using a digest type that
+it supports. The algorithm value is treated in the same way as
+`<secDNS:alg>` in {{default}} and {{deny}}, and MUST NOT be rejected
+because the registry does not implement the algorithm. The
+recommendations in {{existing}}, {{current}} and {{publication}}
+apply in the same way as for the DS data interface.
 
-* Where parameters are supplied as keys, through the EPP key data
-  interface or CDNSKEY, the registry chooses the digest type and
-  computes the digest itself, using a digest type that it supports.
-  The algorithm value is treated in the same way as `<secDNS:alg>`,
-  and MUST NOT be rejected because the registry does not implement
-  the algorithm.
+### CDS and CDNSKEY {#cds}
 
-* A registry that validates CDS or CDNSKEY records before acting on
-  them can only do so if it supports an algorithm used in the chain
-  of trust it validates. It MAY decline to act on CDS or CDNSKEY
-  records that it cannot validate for that reason. It MUST NOT
-  reject them because they include values for an algorithm it does
-  not support, when they can be validated using one it does. This is
-  the situation during an algorithm rollover to an algorithm the
-  registry does not yet implement.
+The processing of CDS and CDNSKEY records by a parent
+{{RFC7344}} {{RFC8078}} {{?RFC9615}} {{RFC9975}} is the subject of
+operational recommendations in {{RFC10026}}. This document does not
+modify those recommendations, and in particular does not relax the
+acceptance checks in {{Section 4 of RFC10026}}.
 
-As a result, the set of values that a registry accepts can
-legitimately differ between mechanisms, but only to the extent that
-a mechanism requires implementation work that the registry has not
-yet done.
+Those checks require the parent to confirm that a DS RRset derived
+from CDS or CDNSKEY records would allow the child zone to be
+validated, using an algorithm and digest type whose "Use for DNSSEC
+Validation" requirement level is "RECOMMENDED" or "MUST". A DS RRset
+whose only algorithm has a lower requirement level, as is likely for
+a newly assigned algorithm, therefore cannot be provisioned through
+CDS or CDNSKEY processing that follows {{RFC10026}}. The same
+document notes that its checks need not be applied to DS data that
+is provisioned manually. The EPP DS data interface, and the
+recommendations in this document that apply to it, therefore remain
+the means by which DS data for such algorithms can be provisioned.
+
+Where {{RFC10026}} leaves a choice to the parent, for example in the
+choice of digest types to publish when computing DS records from
+CDNSKEY records, registries SHOULD make that choice consistently with
+{{default}} and {{deny}}. A registry SHOULD NOT decline to act on
+CDS or CDNSKEY records solely because they also refer to an
+algorithm that it does not support, where the checks in
+{{RFC10026}} can be satisfied using one that it does. This is the
+situation during an algorithm rollover.
+
+### Consistency Between Mechanisms
+
+The set of values that a registry accepts can legitimately differ
+between mechanisms, but only to the extent that a mechanism requires
+implementation work that the registry has not yet done, or is
+subject to the additional checks in {{RFC10026}}.
 
 ## Publication {#publication}
 
@@ -582,12 +598,14 @@ vs. digest types, given the potential implications of different
 digest sizes on (e.g.) database schemas. Correspondingly, tightened
 the restrictions around private-use digest types and reflected that
 change in the recommendations in the example script. Extended the
-scope to the EPP key data interface and to CDS and CDNSKEY, and
-reorganised the recommendations around a single principle: values
-that need no local implementation MUST be accepted, and values that
-do (new digest types, digests computed from keys, validation of CDS
-and CDNSKEY) MAY be rejected until the registry has implemented
-them. Removed the
+scope to the EPP key data interface, and reorganised the
+recommendations around a single principle: values that need no local
+implementation MUST be accepted, and values that do (new digest
+types, digests computed from keys) MAY be rejected until the
+registry has implemented them. Described the relationship with
+CDS/CDNSKEY processing and RFC 10026, which this document does not
+modify, and why the EPP DS data interface remains the route for
+newly assigned algorithms. Removed the
 arbitrary targets for implementing changes and replaced with text
 that reflects intent. Added an example to {{existing}} in the hope
 that it is now clearer.

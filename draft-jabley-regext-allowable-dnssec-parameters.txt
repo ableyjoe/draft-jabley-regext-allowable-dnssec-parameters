@@ -21,11 +21,11 @@ Abstract
    algorithms.  This document recommends that registries and registrars
    base their acceptance policies on the IANA registries for DNSSEC
    algorithms and digest types, and distinguishes between values that
-   can be accepted without any local implementation, which are always to
-   be accepted, and values that require the registry to implement
-   something first, which may be rejected until it has done so.  It also
-   describes how this policy relates to existing recommendations for CDS
-   and CDNSKEY processing.
+   can be accepted without any local implementation, which are to be
+   accepted unless denied, and values that require the registry to
+   implement something first, which may be rejected until it has done
+   so.  It also describes how this policy relates to existing
+   recommendations for CDS and CDNSKEY processing.
 
 About This Document
 
@@ -82,7 +82,7 @@ Table of Contents
 
    1.  Introduction
    2.  Conventions and Definitions
-   3.  DNSSEC Parameters in EPP
+   3.  Scope and DNSSEC Parameters in EPP
    4.  Implementation Considerations
    5.  Recommendations for Registries and Registrars
      5.1.  Default Policy
@@ -121,7 +121,7 @@ Table of Contents
 
    For a signed zone to have a secure delegation, DS data must be
    submitted to the parent registry, usually by a registrar using EPP.
-   That data identifies the algorithm used to sign the zone and the
+   Those data identify the algorithm used to sign the zone and the
    digest type used to construct the DS record.  When the algorithm
    changes, new DS data must be submitted.
 
@@ -188,7 +188,7 @@ Table of Contents
    BCP 14 [RFC2119] [RFC8174] when, and only when, they appear in all
    capitals, as shown here.
 
-3.  DNSSEC Parameters in EPP
+3.  Scope and DNSSEC Parameters in EPP
 
    This document is concerned with which DNSSEC algorithm and digest
    type values registries and registrars accept when DNSSEC parameters
@@ -250,7 +250,7 @@ Table of Contents
    The DNSSEC information that a registry must manage on behalf of a
    registrar, and in turn on behalf of a registrant, is intended for
    publication in the DNS as a DS RRSet (Section 5 of [RFC4034]).  Each
-   DS resource record includes the following fields:
+   DS resource record includes the fields shown in Table 1.
 
    +=============+=============+=======================================+
    | Field       | Field width | Data type                             |
@@ -277,7 +277,7 @@ Table of Contents
    Implementing a new digest type, by contrast, might well involve
    schema changes to accommodate a new digest length, together with
    changes to any code that checks digest lengths.  For example, SHA-1
-   [RFC4034] produces a 20-octet digest; SHA-256 [RFC4509] GOST R
+   [RFC4034] produces a 20-octet digest; SHA-256 [RFC4509], GOST R
    34.11-2012 [RFC9558] and SM3/GB/T 32905-2016 [RFC9563] produce a
    32-octet digest; SHA-384 [RFC6605] produces a digest that is 48
    octets in size.  Codepoints that correspond to private-use digest
@@ -373,15 +373,15 @@ Table of Contents
    would exclude.
 
    Registries and registrars MUST NOT reject a request to remove DS data
-   on the grounds that it contains values that would be denied under
+   on the grounds that they contain values that would be denied under
    Section 5.2.
 
    Registries and registrars SHOULD NOT reject an otherwise acceptable
    request on the grounds that DS data already associated with the
-   domain name contains values that would be denied under Section 5.2.
+   domain name contain values that would be denied under Section 5.2.
 
    For example, suppose DS data specifying DNSSEC algorithm 1 (RSA/MD5)
-   was associated with the domain name EXAMPLE.ORG at a time when that
+   were associated with the domain name EXAMPLE.ORG at a time when that
    algorithm was acceptable.  Algorithm 1 is now excluded by
    Section 5.2, so a request to add further DS data with that algorithm
    number would be rejected.  A request to remove the existing DS data
@@ -505,9 +505,9 @@ Table of Contents
    the child, regardless of what other algorithms are present
    (Section 5.11 of [RFC6840]).  The security of a signed delegation is
    therefore limited by the weakest algorithm and digest type in its DS
-   data that validators still accept.  Publishing DS data that uses a
-   weak algorithm or digest type alongside DS data that uses a strong
-   one does not preserve the strength of the stronger combination.
+   data that validators still accept.  Publishing DS data that use a
+   weak algorithm or digest type alongside DS data that use a strong one
+   does not preserve the strength of the stronger combination.
 
    The values denied in Section 5.2 add no assurance.  Values that are
    deprecated for signing or delegation but are still validated
@@ -754,14 +754,14 @@ B.3.  draft-jabley-regext-allowable-dnssec-parameters-02
    change in the recommendations in the example script.  Extended the
    scope to the EPP key data interface, and reorganised the
    recommendations around a single principle: values that need no local
-   implementation MUST be accepted, and values that do (new digest
-   types, digests computed from keys) MAY be rejected until the registry
-   has implemented them.  Described the relationship with CDS/CDNSKEY
-   processing and RFC 10026, which this document does not modify, and
-   why the EPP DS data interface remains the route for newly assigned
-   algorithms.  Removed the arbitrary targets for implementing changes
-   and replaced with text that reflects intent.  Added an example to
-   Section 5.3 in the hope that it is now clearer.
+   implementation MUST be accepted, and values that do (e.g. new digest
+   types) MAY be rejected until the registry has implemented them.
+   Described the relationship with CDS/CDNSKEY processing and RFC 10026,
+   which this document does not modify, and why the EPP DS data
+   interface remains the route for newly assigned algorithms.  Removed
+   the arbitrary targets for implementing changes and replaced with text
+   that reflects intent.  Added an example to Section 5.3 in the hope
+   that it is now clearer.
 
 Acknowledgments
 

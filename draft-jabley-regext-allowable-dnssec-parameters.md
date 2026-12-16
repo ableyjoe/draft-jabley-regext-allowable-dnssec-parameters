@@ -112,6 +112,12 @@ This document recommends a consistent and liberal policy, based on
 those IANA registries, for the DNSSEC parameters that registries and
 registrars accept in EPP.
 
+Where registries provide other interfaces for the management of
+DNSSEC parameters for registered domains, e.g. using CDS or CDNSKEY
+{{RFC8078}} this document recommends that their corresponding
+acceptance policy be consistent with what a registry has implemented
+for EPP.
+
 
 # Conventions and Definitions
 
@@ -171,6 +177,46 @@ requirements for software implementations rather than for the
 operation of a zone, and are not used by this document.
 
 
+# Implementation Considerations {#implementation}
+
+A registry is, at its core, a database service. For a database to
+be operated reliably at scale, it is important to have an accurate
+understanding of the data types that are stored and the relationship
+between them.
+
+The DNSSEC information that a registry must manage on behalf of a
+registrar, and in turn on behalf of a registrant, is intended for
+publication in the DNS as a DS RRSet {{Section 5 of !RFC4035}}.
+Each DS resource record includes the following fields:
+
+| Field | Field width | Data type |
+| Key Tag | 16 bits | Unsigned integer |
+| Algorithm | 8 bits | Unsigned integer |
+| Digest Type | 8 bits | Unsigned integer |
+| Digest | Variable | Value of the digest of specified type |
+
+Implementing a new algorithm in an existing registry database is,
+in principle, a straightforward exercise in allowing a new value
+for an existing, fixed-width field. Even values that correspond
+to private-use algorithms are practical to support, e.g. to
+facilitate some private requirements shared by a registrant and
+their relying parties.
+
+Implementing a new digest type, by contrast, might well involve
+schema changes to accommodate the range of possible values for a
+new digest type. For example, SHA-256 {{RFC4059}} GOST R 34.11-2012
+{{RFC9558}} and SM3/GB/T 32905-2016 {{RFC9563}} produce a 32-octet
+digest; SHA-384 {{RFC6605}} produces a digest that is 48 octets in
+size. Codepoints that correspond to private-use digest types cannot
+be reliably accepted, since the requirements for storing digest
+values from unknown functions can never be known with confidence.
+
+The recommendations in {{recommendations}} are made with these
+considerations in mind. Accepting a new DNSSEC algorithm is relatively
+safe and straightforward; a new digest type could well take more
+work.
+
+
 # Recommendations for Registries and Registrars {#recommendations}
 
 ## Default Policy {#default}
@@ -188,9 +234,7 @@ algorithm. A validator that does not support the algorithm or digest
 type specified in a DS record disregards that record
 ({{Section 5.2 of !RFC4035}}, {{Section 5.2 of !RFC6840}}), so
 accepting such values cannot cause validation failures for the zone
-concerned. Similarly, registries and registrars that check the
-length of the `<secDNS:digest>` element SHOULD do so only for digest
-types whose digest length they know.
+concerned.
 
 A registrar SHOULD NOT apply restrictions beyond those applied by the
 registry for the domain name concerned. A registrar is not expected
@@ -207,12 +251,12 @@ reserved for private algorithms.
 
 Registries and registrars SHOULD reject a `<secDNS:digestType>` value
 unless its "Use for DNSSEC Validation" column in {{DS-IANA}} contains
-a requirement level other than "MUST NOT", or the value is reserved
-for private use.
+a requirement level other than "MUST NOT". This does not admit values
+reserved for private use (see {{implementation}} for discussion).
 
 These rules exclude values that are unassigned, cannot appear in DS
 records, or are no longer expected to be validated. DS data
-containing such values provides no security benefit and could
+containing such values provide no security benefit and could
 suggest that a zone is protected when it is not, and rejecting them
 also catches errors in submitted data. The rules apply to the current
 contents of the IANA registries, which are expected to change over
@@ -233,12 +277,19 @@ Registries and registrars SHOULD NOT reject an otherwise acceptable
 request on the grounds that DS data already associated with the
 domain name contains values that would be denied under {{deny}}.
 
+For example, suppose the domain name EXAMPLE.ORG was last updated
+at a time when DNSSEC algorithm 1 (RSA/MD5) was acceptable. It is
+no longer permitted, so it is no longer allowed to issue an update
+to add DS data with that algorithm number. However, it MUST be
+allowed for other data associated with that domain name to be
+updated, such as nameservers and contact information, and it MUST
+be allowed for the DS data that specifies algorithm 1 to be removed.
 
 ## Keeping Current {#current}
 
 Registries and registrars SHOULD reflect changes to {{DNSKEY-IANA}}
-and {{DS-IANA}} in their acceptance policy within 30 days of those
-changes being published.
+and {{DS-IANA}} in their acceptance policy as soon as is reasonably
+practicable, and in any event without without undue delay.
 
 An example script which generates an allowlist directly from the
 IANA registries can be found in {{generator}}. An operator could
@@ -246,28 +297,43 @@ use automatically-generated allowlists to react to changes and
 trigger internal processes to update configuration deployed in
 production.
 
+## Other Mechanisms
+
+Where registries provide other interfaces for the management of
+DNSSEC parameters for registered domains, e.g. using CDS or CDNSKEY
+{{RFC8078}}, their corresponding acceptance policy SHOULD be
+consistent with what a registry has implemented for EPP.
+
+An example of reasonable divergence between the values allowed using
+different mechanisms might be the implementation of a particular
+digest algorithm. While an EPP DS data interface only needs to know
+a digest type and the size of the corresponding digest to provide
+support, a CDNSKEY interface requires that the hash algorithm
+actually be implemented in order to generate the digest from the
+published public key. The allowable digest types in this example
+might differ between the CDNSKEY and the EPP DS data interfaces.
 
 ## Publication {#publication}
 
 Registries and registrars SHOULD publish their policy for accepting
-`<secDNS:alg>` and `<secDNS:digestType>` values at a stable and
-publicly accessible location, so that registrants and DNS operators
-can make informed choices. The published policy SHOULD state whether
-it follows this document and SHOULD describe any respect in which it
-does not. For registries that publish a DNSSEC Practice Statement
-{{?RFC6841}}, that document is a suitable location.
+DNSSEC parameters and the mechanisms available to do so at a stable
+and publicly accessible location, so that registrants and DNS
+operators can make informed choices. The published policy SHOULD
+state whether it follows this document and SHOULD describe any
+respect in which it does not. For registries that publish a DNSSEC
+Practice Statement {{?RFC6841}}, that document is a suitable location.
 
 
 # Operational Considerations {#operational}
 
 Registry and registrar systems that process DS data, including
 systems that generate zone data or publish registration data, may
-encounter algorithm and digest type values they have not seen
-before. Such systems need to handle unfamiliar values without
-failure, for example by treating them as opaque numbers. A failure in
-a registry's own systems caused by an unfamiliar value could affect
-many delegations, not only the one concerned, and is a more
-significant risk than any effect on validation.
+encounter algorithm and digest type values they have not seen before.
+Such systems need to handle unfamiliar values without failure, for
+example by treating them as opaque numbers. A failure in a registry's
+own systems caused by an unfamiliar value could affect many
+delegations, not only the one concerned, and is a more significant
+risk than any effect on validation.
 
 
 # Security Considerations {#security}
@@ -383,8 +449,7 @@ def alg_ok(r):
 def digest_ok(r):
     # "Use for DNSSEC Validation" contains a requirement level
     # other than "MUST NOT", or the value is for private use
-    return col(r, "usevalid") not in ("", "MUST NOT") or \
-        "private use" in col(r, "description").lower()
+    return col(r, "usevalid") not in ("", "MUST NOT"))
 
 
 def allowlist(name, number, ok):
@@ -422,10 +487,36 @@ reformatted here for brevity:
   },
   "secDNS:digestType": {
     "updated": "2026-01-13",
-    "allow": [1, 2, 4, 5, 6, 253, 254]
+    "allow": [1, 2, 4, 5, 6]
   }
 }
 ~~~
+
+# Incomplete Change History
+
+This section should be removed before publication.
+
+## draft-jabley-regext-allowable-dnssec-parameters-00
+
+Initial draft circulated for comment.
+
+## draft-jabley-regext-allowable-dnssec-parameters-01
+
+Added a script to illustrate how allow lists might be constructed
+using the machine interface to the relevant IANA registries.
+
+## draft-jabley-regext-allowable-dnssec-parameters-02
+
+Added a section on implementation decisions, and discussion on the
+relative simplicity of managing allowlists for algorithm numbers
+vs. digest types, given the potential implications of different
+digest sizes on (e.g.) database schemas. Correspondingly, tightened
+the restrictions around private-use digest types and reflected that
+change in the recommendations in the example script. Confirmed that
+CDS/CDNSKEY and EPP policies should be consistent. Removed the
+arbitrary targets for implementing changes and replaced with text
+that reflects intent. Added an example to {{existing}} in the hope
+that is now clearer.
 
 
 # Acknowledgments
@@ -433,5 +524,8 @@ reformatted here for brevity:
 
 Bas Westerbaan provided post-quantum energy. Scott Hollenbeck and
 Gavin Brown provided welcome encouragement. Mark Andrews provided
-suggestions which made the text clearer.
+suggestions which made the text clearer. Various helpful experts
+in the regext working group raised concerns about the operational
+wisdom of accepting new digest types. Karl Dyson provided helpful
+suggestions around timliness of change processing.
 

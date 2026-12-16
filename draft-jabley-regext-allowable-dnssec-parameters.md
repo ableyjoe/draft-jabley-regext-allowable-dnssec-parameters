@@ -202,6 +202,7 @@ Each DS resource record includes the following fields:
 | Algorithm | 8 bits | Unsigned integer |
 | Digest Type | 8 bits | Unsigned integer |
 | Digest | Variable | Value of the digest of specified type |
+{: #ds-fields title="DS Resource Record RDATA Fields"}
 
 Implementing a new algorithm in an existing registry database is,
 in principle, a straightforward exercise in allowing a new value
@@ -576,7 +577,7 @@ reformatted here for brevity:
 }
 ~~~
 
-# Incomplete Change History
+# Change History
 
 This section should be removed before publication.
 

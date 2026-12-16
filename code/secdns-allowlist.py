@@ -26,9 +26,8 @@ def alg_ok(r):
 
 def digest_ok(r):
     # "Use for DNSSEC Validation" contains a requirement level
-    # other than "MUST NOT", or the value is for private use
-    return col(r, "usevalid") not in ("", "MUST NOT") or \
-        "private use" in col(r, "description").lower()
+    # other than "MUST NOT"
+    return col(r, "usevalid") not in ("", "MUST NOT")
 
 
 def allowlist(name, number, ok):

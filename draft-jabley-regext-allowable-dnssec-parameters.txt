@@ -425,17 +425,25 @@ Table of Contents
    recommendations, and in particular does not relax the acceptance
    checks in Section 4 of [RFC10026].
 
-   Those checks require the parent to confirm that a DS RRset derived
+   Those checks (Section 4.1 of [RFC10026], item 1b, and Section 4.2.1
+   of [RFC10026]) require the parent to confirm that a DS RRset derived
    from CDS or CDNSKEY records would allow the child zone to be
    validated, using an algorithm and digest type whose "Use for DNSSEC
-   Validation" requirement level is "RECOMMENDED" or "MUST".  A DS RRset
-   whose only algorithm has a lower requirement level, as is likely for
-   a newly assigned algorithm, therefore cannot be provisioned through
-   CDS or CDNSKEY processing that follows [RFC10026].  The same document
-   notes that its checks need not be applied to DS data that are
-   provisioned manually.  The EPP DS data interface, and the
-   recommendations in this document that apply to it, therefore remain
-   the means by which DS data for such algorithms can be provisioned.
+   Validation" requirement level is "RECOMMENDED" or "MUST".  Since
+   "MUST" is not a permitted value in that column (Section 2.2 of
+   [RFC9904]), in practice this means "RECOMMENDED".
+
+   An algorithm or digest type assigned under the Specification Required
+   policy has the value "MAY" in every column, and any other value
+   requires Standards Action (Section 2.2 of [RFC9904]).  Newly assigned
+   algorithms are therefore likely to start at "MAY".  A DS RRset whose
+   only algorithm has that requirement level therefore cannot be
+   provisioned through CDS or CDNSKEY processing that follows
+   [RFC10026].  The same document notes that its checks need not be
+   applied to DS data that are provisioned manually (Section 4.2.1 of
+   [RFC10026]).  The EPP DS data interface, and the recommendations in
+   this document that apply to it, therefore remain the means by which
+   DS data for such algorithms can be provisioned.
 
    Where [RFC10026] leaves a choice to the parent, for example in the
    choice of digest types to publish when computing DS records from

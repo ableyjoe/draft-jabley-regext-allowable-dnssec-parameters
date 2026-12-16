@@ -17,9 +17,9 @@ acceptance policies on the IANA registries for DNSSEC algorithms
 and digest types, and distinguishes between values that can be
 accepted without any local implementation, which are always to be
 accepted, and values that require the registry to implement
-something first, which may be rejected until it has done so. The
-same policy applies to DNSSEC parameters received using other
-mechanisms, such as CDS and CDNSKEY. 
+something first, which may be rejected until it has done so. It
+also describes how this policy relates to existing recommendations
+for CDS and CDNSKEY processing. 
     " name="description">
 <meta content="xml2rfc 3.35.0" name="generator">
 <meta content="dnssec" name="keyword">
@@ -1099,9 +1099,9 @@ acceptance policies on the IANA registries for DNSSEC algorithms
 and digest types, and distinguishes between values that can be
 accepted without any local implementation, which are always to be
 accepted, and values that require the registry to implement
-something first, which may be rejected until it has done so. The
-same policy applies to DNSSEC parameters received using other
-mechanisms, such as CDS and CDNSKEY.<a href="#section-abstract-1" class="pilcrow">¶</a></p>
+something first, which may be rejected until it has done so. It
+also describes how this policy relates to existing recommendations
+for CDS and CDNSKEY processing.<a href="#section-abstract-1" class="pilcrow">¶</a></p>
 </section>
 <section class="note rfcEditorRemove" id="section-note.1">
       <h2 id="name-about-this-document">
@@ -1196,6 +1196,17 @@ mechanisms, such as CDS and CDNSKEY.<a href="#section-abstract-1" class="pilcrow
 </li>
               <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.5.2.5">
                 <p id="section-toc.1-1.5.2.5.1"><a href="#section-5.5" class="auto internal xref">5.5</a>.  <a href="#name-other-mechanisms" class="internal xref">Other Mechanisms</a></p>
+<ul class="compact toc ulBare ulEmpty">
+<li class="compact toc ulBare ulEmpty" id="section-toc.1-1.5.2.5.2.1">
+                    <p id="section-toc.1-1.5.2.5.2.1.1"><a href="#section-5.5.1" class="auto internal xref">5.5.1</a>.  <a href="#name-epp-key-data-interface" class="internal xref">EPP Key Data Interface</a></p>
+</li>
+                  <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.5.2.5.2.2">
+                    <p id="section-toc.1-1.5.2.5.2.2.1"><a href="#section-5.5.2" class="auto internal xref">5.5.2</a>.  <a href="#name-cds-and-cdnskey" class="internal xref">CDS and CDNSKEY</a></p>
+</li>
+                  <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.5.2.5.2.3">
+                    <p id="section-toc.1-1.5.2.5.2.3.1"><a href="#section-5.5.3" class="auto internal xref">5.5.3</a>.  <a href="#name-consistency-between-mechani" class="internal xref">Consistency Between Mechanisms</a></p>
+</li>
+                </ul>
 </li>
               <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.5.2.6">
                 <p id="section-toc.1-1.5.2.6.1"><a href="#section-5.6" class="auto internal xref">5.6</a>.  <a href="#name-publication" class="internal xref">Publication</a></p>
@@ -1313,8 +1324,9 @@ which algorithms will be accepted, and newly assigned algorithms
 become usable across registries at approximately the same time.<a href="#section-1-7" class="pilcrow">¶</a></p>
 <p id="section-1-8">This document recommends a consistent and liberal policy, based on
 those IANA registries, for the DNSSEC parameters that registries and
-registrars accept in EPP and through other mechanisms such as CDS
-and CDNSKEY <span>[<a href="#RFC7344" class="cite xref">RFC7344</a>]</span> <span>[<a href="#RFC8078" class="cite xref">RFC8078</a>]</span>. The policy rests on a single
+registrars accept in EPP, and describes how that policy relates to
+existing recommendations for CDS and CDNSKEY processing
+<span>[<a href="#RFC7344" class="cite xref">RFC7344</a>]</span> <span>[<a href="#RFC8078" class="cite xref">RFC8078</a>]</span>. The policy rests on a single
 principle: a value that a registry can accept without implementing
 anything new is accepted, and a value that would require the
 registry to implement something it has not yet implemented may be
@@ -1347,8 +1359,9 @@ type values registries and registrars accept when DNSSEC parameters
 for a delegation are provisioned. Its primary concern is the DS data
 interface of EPP, described below. <a href="#mechanisms" class="auto internal xref">Section 5.5</a> applies the same
 principles to the key data interface described in
-<span><a href="https://rfc-editor.org/rfc/rfc5910#section-4.2" class="relref">Section 4.2</a> of [<a href="#RFC5910" class="cite xref">RFC5910</a>]</span> and to CDS and CDNSKEY processing
-<span>[<a href="#RFC7344" class="cite xref">RFC7344</a>]</span> <span>[<a href="#RFC8078" class="cite xref">RFC8078</a>]</span>. This document does not change the
+<span><a href="https://rfc-editor.org/rfc/rfc5910#section-4.2" class="relref">Section 4.2</a> of [<a href="#RFC5910" class="cite xref">RFC5910</a>]</span>, and describes how they relate to CDS and
+CDNSKEY processing, for which operational recommendations already
+exist in <span>[<a href="#RFC10026" class="cite xref">RFC10026</a>]</span>. This document does not change the
 contents of the IANA registries or the requirement levels they
 record.<a href="#section-3-1" class="pilcrow">¶</a></p>
 <p id="section-3-2"><span><a href="https://rfc-editor.org/rfc/rfc5910#section-4.1" class="relref">Section 4.1</a> of [<a href="#RFC5910" class="cite xref">RFC5910</a>]</span> defines two child elements of the
@@ -1467,8 +1480,9 @@ DS data, as with the EPP key data interface or CDNSKEY, the registry
 computes the digest, and so needs an implementation of the digest
 type it uses. Where DNSSEC parameters are taken from CDS or CDNSKEY
 records published in the child zone, the registry validates those
-records (<span><a href="https://rfc-editor.org/rfc/rfc7344#section-4.1" class="relref">Section 4.1</a> of [<a href="#RFC7344" class="cite xref">RFC7344</a>]</span>), and so needs an implementation
-of an algorithm used in the chain of trust it validates. By
+records (<span><a href="https://rfc-editor.org/rfc/rfc7344#section-4.1" class="relref">Section 4.1</a> of [<a href="#RFC7344" class="cite xref">RFC7344</a>]</span>, <span><a href="https://rfc-editor.org/rfc/rfc9975#section-3" class="relref">Section 3</a> of [<a href="#RFC9975" class="cite xref">RFC9975</a>]</span>), and
+so needs an implementation of an algorithm used in the chain of
+trust it validates. By
 contrast, the algorithm number in DS data or in a key is carried as
 an opaque value: computing a key tag does not depend on the
 algorithm for any algorithm that <a href="#deny" class="auto internal xref">Section 5.2</a> admits.<a href="#section-4-6" class="pilcrow">¶</a></p>
@@ -1600,43 +1614,63 @@ production.<a href="#section-5.4-2" class="pilcrow">¶</a></p>
         <h3 id="name-other-mechanisms">
 <a href="#section-5.5" class="section-number selfRef">5.5. </a><a href="#name-other-mechanisms" class="section-name selfRef">Other Mechanisms</a>
         </h3>
-<p id="section-5.5-1">Registries and registrars may receive DNSSEC parameters through
-mechanisms other than the EPP DS data interface, such as the EPP key
-data interface (<span><a href="https://rfc-editor.org/rfc/rfc5910#section-4.2" class="relref">Section 4.2</a> of [<a href="#RFC5910" class="cite xref">RFC5910</a>]</span>) or CDS and CDNSKEY
-records published in the child zone <span>[<a href="#RFC7344" class="cite xref">RFC7344</a>]</span> <span>[<a href="#RFC8078" class="cite xref">RFC8078</a>]</span>. The
-recommendations in <a href="#default" class="auto internal xref">Section 5.1</a>, <a href="#deny" class="auto internal xref">Section 5.2</a>, <a href="#existing" class="auto internal xref">Section 5.3</a> and
-<a href="#current" class="auto internal xref">Section 5.4</a> apply to those mechanisms too. A value that would be
-accepted through the EPP DS data interface <span class="bcp14">MUST NOT</span> be rejected
-through another mechanism, except where that mechanism requires an
-implementation that the registry or registrar does not have:<a href="#section-5.5-1" class="pilcrow">¶</a></p>
-<ul class="normal">
-<li class="normal" id="section-5.5-2.1">
-            <p id="section-5.5-2.1.1">CDS records carry DS data, and are treated in the same way as the
-EPP DS data interface.<a href="#section-5.5-2.1.1" class="pilcrow">¶</a></p>
-</li>
-          <li class="normal" id="section-5.5-2.2">
-            <p id="section-5.5-2.2.1">Where parameters are supplied as keys, through the EPP key data
-interface or CDNSKEY, the registry chooses the digest type and
-computes the digest itself, using a digest type that it supports.
-The algorithm value is treated in the same way as <code>&lt;secDNS:alg&gt;</code>,
-and <span class="bcp14">MUST NOT</span> be rejected because the registry does not implement
-the algorithm.<a href="#section-5.5-2.2.1" class="pilcrow">¶</a></p>
-</li>
-          <li class="normal" id="section-5.5-2.3">
-            <p id="section-5.5-2.3.1">A registry that validates CDS or CDNSKEY records before acting on
-them can only do so if it supports an algorithm used in the chain
-of trust it validates. It <span class="bcp14">MAY</span> decline to act on CDS or CDNSKEY
-records that it cannot validate for that reason. It <span class="bcp14">MUST NOT</span>
-reject them because they include values for an algorithm it does
-not support, when they can be validated using one it does. This is
-the situation during an algorithm rollover to an algorithm the
-registry does not yet implement.<a href="#section-5.5-2.3.1" class="pilcrow">¶</a></p>
-</li>
-        </ul>
-<p id="section-5.5-3">As a result, the set of values that a registry accepts can
-legitimately differ between mechanisms, but only to the extent that
-a mechanism requires implementation work that the registry has not
-yet done.<a href="#section-5.5-3" class="pilcrow">¶</a></p>
+<div id="epp-key-data-interface">
+<section id="section-5.5.1">
+          <h4 id="name-epp-key-data-interface">
+<a href="#section-5.5.1" class="section-number selfRef">5.5.1. </a><a href="#name-epp-key-data-interface" class="section-name selfRef">EPP Key Data Interface</a>
+          </h4>
+<p id="section-5.5.1-1">Where DNSSEC parameters are supplied as keys using the EPP key data
+interface (<span><a href="https://rfc-editor.org/rfc/rfc5910#section-4.2" class="relref">Section 4.2</a> of [<a href="#RFC5910" class="cite xref">RFC5910</a>]</span>), the registry chooses the
+digest type and computes the digest itself, using a digest type that
+it supports. The algorithm value is treated in the same way as
+<code>&lt;secDNS:alg&gt;</code> in <a href="#default" class="auto internal xref">Section 5.1</a> and <a href="#deny" class="auto internal xref">Section 5.2</a>, and <span class="bcp14">MUST NOT</span> be rejected
+because the registry does not implement the algorithm. The
+recommendations in <a href="#existing" class="auto internal xref">Section 5.3</a>, <a href="#current" class="auto internal xref">Section 5.4</a> and <a href="#publication" class="auto internal xref">Section 5.6</a>
+apply in the same way as for the DS data interface.<a href="#section-5.5.1-1" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="cds">
+<section id="section-5.5.2">
+          <h4 id="name-cds-and-cdnskey">
+<a href="#section-5.5.2" class="section-number selfRef">5.5.2. </a><a href="#name-cds-and-cdnskey" class="section-name selfRef">CDS and CDNSKEY</a>
+          </h4>
+<p id="section-5.5.2-1">The processing of CDS and CDNSKEY records by a parent
+<span>[<a href="#RFC7344" class="cite xref">RFC7344</a>]</span> <span>[<a href="#RFC8078" class="cite xref">RFC8078</a>]</span> <span>[<a href="#RFC9615" class="cite xref">RFC9615</a>]</span> <span>[<a href="#RFC9975" class="cite xref">RFC9975</a>]</span> is the subject of
+operational recommendations in <span>[<a href="#RFC10026" class="cite xref">RFC10026</a>]</span>. This document does not
+modify those recommendations, and in particular does not relax the
+acceptance checks in <span><a href="https://rfc-editor.org/rfc/rfc10026#section-4" class="relref">Section 4</a> of [<a href="#RFC10026" class="cite xref">RFC10026</a>]</span>.<a href="#section-5.5.2-1" class="pilcrow">¶</a></p>
+<p id="section-5.5.2-2">Those checks require the parent to confirm that a DS RRset derived
+from CDS or CDNSKEY records would allow the child zone to be
+validated, using an algorithm and digest type whose "Use for DNSSEC
+Validation" requirement level is "<span class="bcp14">RECOMMENDED</span>" or "<span class="bcp14">MUST</span>". A DS RRset
+whose only algorithm has a lower requirement level, as is likely for
+a newly assigned algorithm, therefore cannot be provisioned through
+CDS or CDNSKEY processing that follows <span>[<a href="#RFC10026" class="cite xref">RFC10026</a>]</span>. The same
+document notes that its checks need not be applied to DS data that
+is provisioned manually. The EPP DS data interface, and the
+recommendations in this document that apply to it, therefore remain
+the means by which DS data for such algorithms can be provisioned.<a href="#section-5.5.2-2" class="pilcrow">¶</a></p>
+<p id="section-5.5.2-3">Where <span>[<a href="#RFC10026" class="cite xref">RFC10026</a>]</span> leaves a choice to the parent, for example in the
+choice of digest types to publish when computing DS records from
+CDNSKEY records, registries <span class="bcp14">SHOULD</span> make that choice consistently with
+<a href="#default" class="auto internal xref">Section 5.1</a> and <a href="#deny" class="auto internal xref">Section 5.2</a>. A registry <span class="bcp14">SHOULD NOT</span> decline to act on
+CDS or CDNSKEY records solely because they also refer to an
+algorithm that it does not support, where the checks in
+<span>[<a href="#RFC10026" class="cite xref">RFC10026</a>]</span> can be satisfied using one that it does. This is the
+situation during an algorithm rollover.<a href="#section-5.5.2-3" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="consistency-between-mechanisms">
+<section id="section-5.5.3">
+          <h4 id="name-consistency-between-mechani">
+<a href="#section-5.5.3" class="section-number selfRef">5.5.3. </a><a href="#name-consistency-between-mechani" class="section-name selfRef">Consistency Between Mechanisms</a>
+          </h4>
+<p id="section-5.5.3-1">The set of values that a registry accepts can legitimately differ
+between mechanisms, but only to the extent that a mechanism requires
+implementation work that the registry has not yet done, or is
+subject to the additional checks in <span>[<a href="#RFC10026" class="cite xref">RFC10026</a>]</span>.<a href="#section-5.5.3-1" class="pilcrow">¶</a></p>
+</section>
+</div>
 </section>
 </div>
 <div id="publication">
@@ -1801,14 +1835,6 @@ and registrars to exclude values that offer no security benefit.<a href="#sectio
         <dd>
 <span class="refAuthor">Weiler, S., Ed.</span> and <span class="refAuthor">D. Blacka, Ed.</span>, <span class="refTitle">"Clarifications and Implementation Notes for DNS Security (DNSSEC)"</span>, <span class="seriesInfo">RFC 6840</span>, <span class="seriesInfo">DOI 10.17487/RFC6840</span>, <time datetime="2013-02" class="refDate">February 2013</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc6840">https://www.rfc-editor.org/rfc/rfc6840</a>&gt;</span>. </dd>
 <dd class="break"></dd>
-<dt id="RFC7344">[RFC7344]</dt>
-        <dd>
-<span class="refAuthor">Kumari, W.</span>, <span class="refAuthor">Gudmundsson, O.</span>, and <span class="refAuthor">G. Barwood</span>, <span class="refTitle">"Automating DNSSEC Delegation Trust Maintenance"</span>, <span class="seriesInfo">RFC 7344</span>, <span class="seriesInfo">DOI 10.17487/RFC7344</span>, <time datetime="2014-09" class="refDate">September 2014</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc7344">https://www.rfc-editor.org/rfc/rfc7344</a>&gt;</span>. </dd>
-<dd class="break"></dd>
-<dt id="RFC8078">[RFC8078]</dt>
-        <dd>
-<span class="refAuthor">Gudmundsson, O.</span> and <span class="refAuthor">P. Wouters</span>, <span class="refTitle">"Managing DS Records from the Parent via CDS/CDNSKEY"</span>, <span class="seriesInfo">RFC 8078</span>, <span class="seriesInfo">DOI 10.17487/RFC8078</span>, <time datetime="2017-03" class="refDate">March 2017</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc8078">https://www.rfc-editor.org/rfc/rfc8078</a>&gt;</span>. </dd>
-<dd class="break"></dd>
 <dt id="RFC8174">[RFC8174]</dt>
         <dd>
 <span class="refAuthor">Leiba, B.</span>, <span class="refTitle">"Ambiguity of Uppercase vs Lowercase in RFC 2119 Key Words"</span>, <span class="seriesInfo">BCP 14</span>, <span class="seriesInfo">RFC 8174</span>, <span class="seriesInfo">DOI 10.17487/RFC8174</span>, <time datetime="2017-05" class="refDate">May 2017</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc8174">https://www.rfc-editor.org/rfc/rfc8174</a>&gt;</span>. </dd>
@@ -1846,13 +1872,33 @@ and registrars to exclude values that offer no security benefit.<a href="#sectio
         <dd>
 <span class="refAuthor">Ljunggren, F.</span>, <span class="refAuthor">Eklund Lowinder, AM.</span>, and <span class="refAuthor">T. Okubo</span>, <span class="refTitle">"A Framework for DNSSEC Policies and DNSSEC Practice Statements"</span>, <span class="seriesInfo">RFC 6841</span>, <span class="seriesInfo">DOI 10.17487/RFC6841</span>, <time datetime="2013-01" class="refDate">January 2013</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc6841">https://www.rfc-editor.org/rfc/rfc6841</a>&gt;</span>. </dd>
 <dd class="break"></dd>
+<dt id="RFC7344">[RFC7344]</dt>
+        <dd>
+<span class="refAuthor">Kumari, W.</span>, <span class="refAuthor">Gudmundsson, O.</span>, and <span class="refAuthor">G. Barwood</span>, <span class="refTitle">"Automating DNSSEC Delegation Trust Maintenance"</span>, <span class="seriesInfo">RFC 7344</span>, <span class="seriesInfo">DOI 10.17487/RFC7344</span>, <time datetime="2014-09" class="refDate">September 2014</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc7344">https://www.rfc-editor.org/rfc/rfc7344</a>&gt;</span>. </dd>
+<dd class="break"></dd>
+<dt id="RFC8078">[RFC8078]</dt>
+        <dd>
+<span class="refAuthor">Gudmundsson, O.</span> and <span class="refAuthor">P. Wouters</span>, <span class="refTitle">"Managing DS Records from the Parent via CDS/CDNSKEY"</span>, <span class="seriesInfo">RFC 8078</span>, <span class="seriesInfo">DOI 10.17487/RFC8078</span>, <time datetime="2017-03" class="refDate">March 2017</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc8078">https://www.rfc-editor.org/rfc/rfc8078</a>&gt;</span>. </dd>
+<dd class="break"></dd>
 <dt id="RFC9558">[RFC9558]</dt>
         <dd>
 <span class="refAuthor">Makarenko, B.</span> and <span class="refAuthor">V. Dolmatov, Ed.</span>, <span class="refTitle">"Use of GOST 2012 Signature Algorithms in DNSKEY and RRSIG Resource Records for DNSSEC"</span>, <span class="seriesInfo">RFC 9558</span>, <span class="seriesInfo">DOI 10.17487/RFC9558</span>, <time datetime="2024-04" class="refDate">April 2024</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc9558">https://www.rfc-editor.org/rfc/rfc9558</a>&gt;</span>. </dd>
 <dd class="break"></dd>
 <dt id="RFC9563">[RFC9563]</dt>
-      <dd>
+        <dd>
 <span class="refAuthor">Zhang, C.</span>, <span class="refAuthor">Liu, Y.</span>, <span class="refAuthor">Leng, F.</span>, <span class="refAuthor">Zhao, Q.</span>, and <span class="refAuthor">Z. He</span>, <span class="refTitle">"SM2 Digital Signature Algorithm for DNSSEC"</span>, <span class="seriesInfo">RFC 9563</span>, <span class="seriesInfo">DOI 10.17487/RFC9563</span>, <time datetime="2024-12" class="refDate">December 2024</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc9563">https://www.rfc-editor.org/rfc/rfc9563</a>&gt;</span>. </dd>
+<dd class="break"></dd>
+<dt id="RFC9615">[RFC9615]</dt>
+        <dd>
+<span class="refAuthor">Thomassen, P.</span> and <span class="refAuthor">N. Wisiol</span>, <span class="refTitle">"Automatic DNSSEC Bootstrapping Using Authenticated Signals from the Zone's Operator"</span>, <span class="seriesInfo">RFC 9615</span>, <span class="seriesInfo">DOI 10.17487/RFC9615</span>, <time datetime="2024-07" class="refDate">July 2024</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc9615">https://www.rfc-editor.org/rfc/rfc9615</a>&gt;</span>. </dd>
+<dd class="break"></dd>
+<dt id="RFC9975">[RFC9975]</dt>
+        <dd>
+<span class="refAuthor">Thomassen, P.</span>, <span class="refTitle">"Clarifications on CDS/CDNSKEY and CSYNC Consistency"</span>, <span class="seriesInfo">RFC 9975</span>, <span class="seriesInfo">DOI 10.17487/RFC9975</span>, <time datetime="2026-05" class="refDate">May 2026</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc9975">https://www.rfc-editor.org/rfc/rfc9975</a>&gt;</span>. </dd>
+<dd class="break"></dd>
+<dt id="RFC10026">[RFC10026]</dt>
+      <dd>
+<span class="refAuthor">Sheng, S.</span> and <span class="refAuthor">P. Thomassen</span>, <span class="refTitle">"Operational Recommendations for DNSSEC Delegation Signer (DS) Automation"</span>, <span class="seriesInfo">BCP 246</span>, <span class="seriesInfo">RFC 10026</span>, <span class="seriesInfo">DOI 10.17487/RFC10026</span>, <time datetime="2026-07" class="refDate">July 2026</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc10026">https://www.rfc-editor.org/rfc/rfc10026</a>&gt;</span>. </dd>
 <dd class="break"></dd>
 </dl>
 </section>
@@ -1983,12 +2029,14 @@ vs. digest types, given the potential implications of different
 digest sizes on (e.g.) database schemas. Correspondingly, tightened
 the restrictions around private-use digest types and reflected that
 change in the recommendations in the example script. Extended the
-scope to the EPP key data interface and to CDS and CDNSKEY, and
-reorganised the recommendations around a single principle: values
-that need no local implementation <span class="bcp14">MUST</span> be accepted, and values that
-do (new digest types, digests computed from keys, validation of CDS
-and CDNSKEY) <span class="bcp14">MAY</span> be rejected until the registry has implemented
-them. Removed the
+scope to the EPP key data interface, and reorganised the
+recommendations around a single principle: values that need no local
+implementation <span class="bcp14">MUST</span> be accepted, and values that do (new digest
+types, digests computed from keys) <span class="bcp14">MAY</span> be rejected until the
+registry has implemented them. Described the relationship with
+CDS/CDNSKEY processing and RFC 10026, which this document does not
+modify, and why the EPP DS data interface remains the route for
+newly assigned algorithms. Removed the
 arbitrary targets for implementing changes and replaced with text
 that reflects intent. Added an example to <a href="#existing" class="auto internal xref">Section 5.3</a> in the hope
 that it is now clearer.<a href="#appendix-B.3-1" class="pilcrow">¶</a></p>

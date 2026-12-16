@@ -105,7 +105,7 @@ Table of Contents
      9.1.  Normative References
      9.2.  Informative References
    Appendix A.  Example Allowlist Generator
-   Appendix B.  Incomplete Change History
+   Appendix B.  Change History
      B.1.  draft-jabley-regext-allowable-dnssec-parameters-00
      B.2.  draft-jabley-regext-allowable-dnssec-parameters-01
      B.3.  draft-jabley-regext-allowable-dnssec-parameters-02
@@ -265,7 +265,7 @@ Table of Contents
    |             |             | of specified type                     |
    +-------------+-------------+---------------------------------------+
 
-                                  Table 1
+                  Table 1: DS Resource Record RDATA Fields
 
    Implementing a new algorithm in an existing registry database is, in
    principle, a straightforward exercise in allowing a new value for an
@@ -731,7 +731,7 @@ Appendix A.  Example Allowlist Generator
      }
    }
 
-Appendix B.  Incomplete Change History
+Appendix B.  Change History
 
    This section should be removed before publication.
 

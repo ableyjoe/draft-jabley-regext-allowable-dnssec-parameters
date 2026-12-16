@@ -1485,7 +1485,7 @@ so needs an implementation of an algorithm used in the chain of
 trust it validates. By
 contrast, the algorithm number in DS data or in a key is carried as
 an opaque value: computing a key tag does not depend on the
-algorithm for any algorithm that <a href="#deny" class="auto internal xref">Section 5.2</a> admits.<a href="#section-4-6" class="pilcrow">¶</a></p>
+algorithm for any algorithm that <a href="#deny" class="auto internal xref">Section 5.2</a> allows.<a href="#section-4-6" class="pilcrow">¶</a></p>
 <p id="section-4-7">This document therefore distinguishes between two kinds of value:<a href="#section-4-7" class="pilcrow">¶</a></p>
 <ul class="normal">
 <li class="normal" id="section-4-8.1">
@@ -1551,11 +1551,11 @@ report the registry's rejection to its customer.<a href="#section-5.1-5" class="
         </h3>
 <p id="section-5.2-1">Registries and registrars <span class="bcp14">SHOULD</span> reject a <code>&lt;secDNS:alg&gt;</code> value unless
 its "Zone Signing" column in <span>[<a href="#DNSKEY-IANA" class="cite xref">DNSKEY-IANA</a>]</span> is "Y" and its "Use for
-DNSSEC Validation" column is not "<span class="bcp14">MUST NOT</span>". This admits the values
+DNSSEC Validation" column is not "<span class="bcp14">MUST NOT</span>". This allows the values
 reserved for private algorithms.<a href="#section-5.2-1" class="pilcrow">¶</a></p>
 <p id="section-5.2-2">Registries and registrars <span class="bcp14">SHOULD</span> reject a <code>&lt;secDNS:digestType&gt;</code> value
 unless its "Use for DNSSEC Validation" column in <span>[<a href="#DS-IANA" class="cite xref">DS-IANA</a>]</span> contains
-a requirement level other than "<span class="bcp14">MUST NOT</span>". This does not admit values
+a requirement level other than "<span class="bcp14">MUST NOT</span>". This does not allow values
 reserved for private use (see <a href="#implementation" class="auto internal xref">Section 4</a> for discussion).<a href="#section-5.2-2" class="pilcrow">¶</a></p>
 <p id="section-5.2-3">These rules exclude values that are unassigned, cannot appear in DS
 records, or are no longer expected to be validated. DS data
@@ -1942,7 +1942,7 @@ def col(record, tag):
 
 def alg_ok(r):
     # "Zone Signing" is "Y" and "Use for DNSSEC Validation" is
-    # not "MUST NOT"; this admits the private algorithms
+    # not "MUST NOT"; this allows private algorithms
     return col(r, "signing") == "Y" and \
         col(r, "usevalid") != "MUST NOT"
 

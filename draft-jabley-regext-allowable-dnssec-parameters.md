@@ -578,8 +578,8 @@ reformatted here for brevity:
 ~~~ json
 {
   "secDNS:alg": {
-    "updated": "2026-08-10",
-    "allow": [5, 7, 8, 10, 13, 14, 15, 16, 17, 18, 23, 253, 254]
+    "updated": "2026-12-03",
+    "allow": [5, 7, 8, 10, 13, 14, 15, 16, 17, 18, 19, 23, 253, 254]
   },
   "secDNS:digestType": {
     "updated": "2026-01-13",

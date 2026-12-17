@@ -230,7 +230,7 @@ R 34.11-2012 {{?RFC9558}} and SM3/GB/T 32905-2016 {{?RFC9563}}
 produce a 32-octet digest; SHA-384 {{?RFC6605}} produces a digest
 that is 48 octets in size. Codepoints that correspond to private-use
 digest types cannot be reliably accepted, since the requirements
-for storing digest values from unknown functions can never be known
+for storing digest values from unspecified functions can never be known
 with confidence.
 
 Some interfaces also require a registry to compute something itself.
@@ -290,7 +290,7 @@ provides.
 A registrar SHOULD NOT apply restrictions beyond those applied by
 the registry for the domain name concerned. A registrar is not
 expected to accept a value that the registry would reject, and can
-instead report the registry's rejection to its customer.
+instead report the registry's rejection to the registrant.
 
 
 ## Values to Deny {#deny}
@@ -616,7 +616,7 @@ reformatted here for brevity:
 
 # Change History
 
-This section should be removed before publication.
+This section is intended to be removed before publication.
 
 ## draft-jabley-regext-allowable-dnssec-parameters-00
 
@@ -653,11 +653,7 @@ draft-jabley-dnsop-pq-dnssec-transition for the post-quantum
 transition, of which this document is the first step, instead of
 describing it here. Regenerated the example allowlist output, which
 now includes algorithm 19. Added a note on the use of AI tools in
-preparing the document.
-
-## draft-jabley-regext-allowable-dnssec-parameters-03
-
-Digest types marked "&#77;UST NOT" for delegation in the IANA
+preparing the document. Digest types marked "&#77;UST NOT" for delegation in the IANA
 registry are now rejected, so that registries do not publish SHA-1
 DS records; regenerated the example allowlist output accordingly.
 Cited SSAC report SAC137, which recommends the same policy for
@@ -674,10 +670,12 @@ in the regext working group raised concerns about the operational
 wisdom of accepting new digest types. Karl Dyson provided helpful
 suggestions around timeliness of change processing.
 
-Claude Code (Anthropic) was used in preparing this document: to
-explore ideas, to research prior work, to check statements about other
-documents and IANA registries, to check the document for internal
-consistency, to rearrange text for clarity, and to draft and edit text
-and example code as directed by the author. Lumo (Lumo Max 2.0) was
+This document was prepared with the help of two AI tools. Claude Code
+(Anthropic) was used to explore ideas, to research prior work, to
+check statements about other documents and IANA registries, and to
+check the document for internal consistency. Lumo (Lumo Max 2.0) was
 used for an independent review of the document before submission. The
-author reviewed the final text and is responsible for its content.
+text and example code were written and edited by the author and by
+both tools, and it is difficult to assess precisely how much each
+contributed. The author reviewed the final text and is responsible for
+its content.

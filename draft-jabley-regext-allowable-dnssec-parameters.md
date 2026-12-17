@@ -42,6 +42,13 @@ normative:
     target: https://www.iana.org/assignments/ds-rr-types
 
 informative:
+  SAC137:
+    title: "Preparing DNSSEC for Post-Quantum Cryptography"
+    author:
+      org: ICANN Security and Stability Advisory Committee
+    date: 2026-12-11
+    refcontent: SSAC Report SAC137
+    target: https://itp.cdn.icann.org/en/files/publications/sac-137-11-12-2026-en.pdf
   I-D.jabley-dnsop-pq-dnssec-transition:
     title: "A Transition Plan for Post-Quantum DNSSEC"
     author:
@@ -96,7 +103,13 @@ Registries and registrars often constrain the values they accept
 using allowlists, whose contents, publication and maintenance vary.
 The resulting uncertainty is felt most by DNS operators, which choose
 an algorithm once for many zones in many top-level domains, before
-any EPP transaction takes place. A DNS operator that cannot predict
+any EPP transaction takes place. {{SAC137}} (Recommendation 1) describes
+the same problem, observes that accepting an algorithm number for DS
+provisioning does not necessarily require implementing the algorithm,
+and recommends that ICANN work with generic top-level domain registries
+and registrars so that DS records can be provisioned for any algorithm
+in {{DNSKEY-IANA}} not marked "&#77;UST NOT" for validation. A DNS
+operator that cannot predict
 whether a registry will accept a new algorithm risks leaving zones
 stuck partway through an algorithm rollover, possibly unnoticed where
 DS data are provisioned automatically. Otherwise it can use only
@@ -296,13 +309,17 @@ unless its "Zone Signing" column in {{DNSKEY-IANA}} is "Y" and its
 the values reserved for private algorithms.
 
 Registries and registrars SHOULD reject a `<secDNS:digestType>`
-value unless its "Use for DNSSEC Validation" column in {{DS-IANA}}
-contains a requirement level other than "&#77;UST NOT". This does not
-allow values reserved for private use (see {{implementation}} for
-discussion).
+value unless its "Use for DNSSEC Delegation" and "Use for DNSSEC
+Validation" columns in {{DS-IANA}} both contain a requirement level
+other than "&#77;UST NOT". The "Use for DNSSEC Delegation" column
+concerns the DS records that the registry itself publishes, so a
+registry following it does not publish DS records with a digest type
+that it is told not to use, such as SHA-1. This does not allow values
+reserved for private use (see {{implementation}} for discussion).
 
 These rules exclude values that are unassigned, cannot appear in
-DS records, or are no longer expected to be validated. DS data
+DS records, are not to be used in published DS records, or are no
+longer expected to be validated. DS data
 containing such values provide no security benefit and could suggest
 that a zone is protected when it is not, and rejecting them also
 catches errors in submitted data. The rules apply to the current
@@ -468,11 +485,16 @@ validators still accept. Publishing DS data that use a weak algorithm
 or digest type alongside DS data that use a strong one does not
 preserve the strength of the stronger combination.
 
-The values denied in {{deny}} add no assurance. Values that are
-deprecated for signing or delegation but are still validated represent
-a greater risk. This document does not recommend rejecting them,
+The values denied in {{deny}} add no assurance. Algorithms that are
+deprecated for signing, and digest types that are discouraged but not
+forbidden for delegation, represent a greater risk while they are
+still validated. This document does not recommend rejecting them,
 since doing so would interfere with DNS operators and registrants
-who have not yet completed an algorithm rollover.  The risk of using
+who have not yet completed an algorithm rollover. A digest type marked
+"&#77;UST NOT" for delegation is rejected ({{deny}}); a rollover never
+requires one, since a supported digest type can always be used
+instead, and DS data already using it are handled as described in
+{{existing}}.  The risk of using
 a weak algorithm or digest type falls mainly on the zone concerned
 and the zones beneath it.
 
@@ -493,9 +515,11 @@ Policies that are too restrictive, or that are not kept current
 ({{current}}), can prevent DNS operators and registrants from moving
 away from algorithms that are becoming weaker or from adopting new
 ones, prolonging exposure to the weaknesses that algorithm agility
-is meant to address. For post-quantum algorithms, the consequences
-of that delay are discussed in
-{{I-D.jabley-dnsop-pq-dnssec-transition}}.
+is meant to address. {{SAC137}} makes the same point, including the
+need for a prompt move to a different algorithm, traditional or
+post-quantum, if the one in use is no longer considered sufficiently
+secure. For post-quantum algorithms, the consequences of that delay
+are discussed in {{I-D.jabley-dnsop-pq-dnssec-transition}}.
 
 
 # IANA Considerations {#iana}
@@ -544,9 +568,10 @@ def alg_ok(r):
 
 
 def digest_ok(r):
-    # "Use for DNSSEC Validation" contains a requirement level
-    # other than "MUST NOT"
-    return col(r, "usevalid") not in ("", "MUST NOT")
+    # "Use for DNSSEC Delegation" and "Use for DNSSEC Validation"
+    # both contain a requirement level other than "MUST NOT"
+    return all(col(r, c) not in ("", "MUST NOT")
+               for c in ("usedeleg", "usevalid"))
 
 
 def allowlist(name, number, ok):
@@ -584,7 +609,7 @@ reformatted here for brevity:
   },
   "secDNS:digestType": {
     "updated": "2026-01-13",
-    "allow": [1, 2, 4, 5, 6]
+    "allow": [2, 4, 5, 6]
   }
 }
 ~~~
@@ -630,6 +655,14 @@ describing it here. Regenerated the example allowlist output, which
 now includes algorithm 19. Added a note on the use of AI tools in
 preparing the document.
 
+## draft-jabley-regext-allowable-dnssec-parameters-03
+
+Digest types marked "&#77;UST NOT" for delegation in the IANA
+registry are now rejected, so that registries do not publish SHA-1
+DS records; regenerated the example allowlist output accordingly.
+Cited SSAC report SAC137, which recommends the same policy for
+algorithm numbers.
+
 
 # Acknowledgments
 {:numbered="false"}
@@ -642,9 +675,9 @@ wisdom of accepting new digest types. Karl Dyson provided helpful
 suggestions around timeliness of change processing.
 
 Claude Code (Anthropic) was used in preparing this document: to
-explore ideas, to research prior work, to check statements about
-other documents and IANA registries, to check the document for
-internal consistency, to rearrange text for clarity, and to draft
-and edit text and example code as directed by the author. Lumo Code
-was used for a further review before submission. The author reviewed
-the final text and is responsible for its content.
+explore ideas, to research prior work, to check statements about other
+documents and IANA registries, to check the document for internal
+consistency, to rearrange text for clarity, and to draft and edit text
+and example code as directed by the author. Lumo (Lumo Max 2.0) was
+used for an independent review of the document before submission. The
+author reviewed the final text and is responsible for its content.

@@ -25,9 +25,10 @@ def alg_ok(r):
 
 
 def digest_ok(r):
-    # "Use for DNSSEC Validation" contains a requirement level
-    # other than "MUST NOT"
-    return col(r, "usevalid") not in ("", "MUST NOT")
+    # "Use for DNSSEC Delegation" and "Use for DNSSEC Validation"
+    # both contain a requirement level other than "MUST NOT"
+    return all(col(r, c) not in ("", "MUST NOT")
+               for c in ("usedeleg", "usevalid"))
 
 
 def allowlist(name, number, ok):

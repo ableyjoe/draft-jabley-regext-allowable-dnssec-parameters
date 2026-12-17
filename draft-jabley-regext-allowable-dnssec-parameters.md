@@ -42,6 +42,15 @@ normative:
     target: https://www.iana.org/assignments/ds-rr-types
 
 informative:
+  I-D.jabley-dnsop-pq-dnssec-transition:
+    title: "A Transition Plan for Post-Quantum DNSSEC"
+    author:
+      fullname: Joe Abley
+      organization: Cloudflare
+    date: 2026
+    seriesinfo:
+      Internet-Draft: draft-jabley-dnsop-pq-dnssec-transition-00
+    refcontent: Work in Progress
 
 --- abstract
 
@@ -76,35 +85,24 @@ changes, new DS data must be submitted.
 
 Guidance on suitable algorithms changes over time. Advances in
 cryptanalysis weaken existing algorithms, and new algorithms are
-being developed, for example to resist cryptanalysis by quantum
-computers. Each new algorithm or digest type specified for DNSSEC
-is assigned a new codepoint, and following current guidance is only
-possible if registries and registrars accept those codepoints.
+specified to replace them. Each is assigned a new codepoint, and
+following current guidance is only possible if registries and
+registrars accept it. The transition to post-quantum algorithms,
+described in {{I-D.jabley-dnsop-pq-dnssec-transition}}, is one
+current example, and its first step is that registries accept DS
+data for the new algorithms.
 
 Registries and registrars often constrain the values they accept
-using allowlists. What those allowlists contain, whether they are
-published and how they are maintained varies, and this inconsistency
-makes new algorithms difficult to deploy.
-
-The inconsistency is felt most by DNS operators. The algorithm used
-for a zone is generally chosen by the DNS operator that signs it,
-which may or may not be the registrar, and that choice is typically
-made once for many zones in many top-level domains, before any EPP
-transaction takes place. A DNS operator that cannot predict whether
-a registry will accept a new algorithm risks leaving zones stuck
-partway through an algorithm rollover, unable to retire the old
-algorithm because DS data for the new one were rejected. Where DS
-data are provisioned automatically, there may be nobody in a position
-to notice the rejection.
-
-Faced with this uncertainty, a DNS operator can use only algorithms
-that every relevant registry is known to accept, limiting registrants
-to what the most conservative registry allows. Alternatively, it
-can sign only zones whose registries have known policies, or not
-sign zones at all. DNSSEC deployment faces many obstacles, most of
-which are outside the scope of this document. Unpredictable registry
-policy is one of them, and removing it is a modest but real reduction
-in the friction associated with deploying DNSSEC.
+using allowlists, whose contents, publication and maintenance vary.
+The resulting uncertainty is felt most by DNS operators, which choose
+an algorithm once for many zones in many top-level domains, before
+any EPP transaction takes place. A DNS operator that cannot predict
+whether a registry will accept a new algorithm risks leaving zones
+stuck partway through an algorithm rollover, possibly unnoticed where
+DS data are provisioned automatically. Otherwise it can use only
+algorithms that every relevant registry is known to accept, or sign
+fewer zones. Removing that uncertainty is a modest but real reduction
+in the friction of deploying DNSSEC.
 
 The IANA registries {{DNSKEY-IANA}} and {{DS-IANA}} already record
 which values are suitable for use with DNSSEC, and are updated as
@@ -261,12 +259,8 @@ is not excluded by {{deny}}, when it is accompanied by a
 `<secDNS:digestType>` value that they support. In particular, they
 MUST NOT reject an algorithm value because they do not themselves
 implement the corresponding algorithm: accepting DS data for it
-requires no implementation work.
-
-A validator that does not support the algorithm or digest type
-specified in a DS record disregards that record ({{Section 5.2 of
-!RFC4035}}, {{Section 5.2 of !RFC6840}}), so accepting such values
-cannot cause validation failures for the zone concerned.
+requires no implementation work, and cannot cause validation
+failures for the zone concerned ({{unsupported}}).
 
 Registries and registrars SHOULD accept any `<secDNS:digestType>`
 value that is not excluded by {{deny}}. They MAY reject a digest
@@ -434,15 +428,14 @@ Registry and registrar systems that process DS data, including
 systems that generate zone data or publish registration data, may
 encounter algorithm and digest type values they have not seen before.
 Such systems need to handle unfamiliar values without failure, for
-example by treating them as opaque numbers. A failure in a registry's
-own systems caused by an unfamiliar value could affect many
-delegations, not only the one concerned, and is a more significant
-risk than any effect on validation.
+example by treating them as opaque numbers: a failure in a registry's
+own systems could affect many delegations, not only the one
+concerned.
 
 
 # Security Considerations {#security}
 
-## Unsupported Algorithms and Digest Types
+## Unsupported Algorithms and Digest Types {#unsupported}
 
 The recommendations in {{recommendations}} cause registries and
 registrars to accept algorithm values, and potentially digest type
@@ -450,13 +443,13 @@ values, that they and some validators may not implement.
 
 A validator that does not support the algorithm specified in a DS
 record, or that does not support its digest type, disregards that
-record ({{Section 5.2 of RFC4035}}, {{Section 5.2 of !RFC6840}}).
+record ({{Section 5.2 of !RFC4035}}, {{Section 5.2 of !RFC6840}}).
 If no remaining DS record for a delegation uses a supported algorithm
 and digest type, the validator treats the child zone as unsigned.
 Accepting such values therefore cannot cause a validator to treat
-a correctly signed zone as bogus. The worst outcome is that the
-zone is unsigned from the point of view of validators that lack
-support.  This is no worse than if the DS data had been rejected.
+a correctly signed zone as bogus. At worst the zone is unsigned
+from the point of view of validators that lack support, which is no
+worse than if the DS data had been rejected.
 
 Registrants and DNS operators who submit DS data using only algorithms
 that are not yet widely supported should understand that their zones
@@ -498,11 +491,10 @@ the delegation itself.
 Policies that are too restrictive, or that are not kept current
 ({{current}}), can prevent DNS operators and registrants from moving
 away from algorithms that are becoming weaker or from adopting new
-ones, such as those designed to resist cryptanalysis by quantum
-computers. This prolongs exposure to the weaknesses that algorithm
-agility is meant to address. The recommendations in this document
-are intended to remove that obstacle while still allowing registries
-and registrars to exclude values that offer no security benefit.
+ones, prolonging exposure to the weaknesses that algorithm agility
+is meant to address. For post-quantum algorithms, the consequences
+of that delay are discussed in
+{{I-D.jabley-dnsop-pq-dnssec-transition}}.
 
 
 # IANA Considerations {#iana}
@@ -626,6 +618,14 @@ modify, and why the EPP DS data interface remains the route for newly
 assigned algorithms.  Removed the arbitrary targets for implementing
 changes and replaced with text that reflects intent. Added an example
 to {{existing}} in the hope that it is now clearer.
+
+## draft-jabley-regext-allowable-dnssec-parameters-03
+
+Shortened the introduction and removed repetition between the
+recommendations and the security considerations. Referred to
+draft-jabley-dnsop-pq-dnssec-transition for the post-quantum
+transition, of which this document is the first step, instead of
+describing it here.
 
 
 # Acknowledgments

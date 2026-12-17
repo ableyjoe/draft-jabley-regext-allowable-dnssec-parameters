@@ -767,6 +767,8 @@ B.4.  draft-jabley-regext-allowable-dnssec-parameters-03
    recommendations and the security considerations.  Referred to draft-
    jabley-dnsop-pq-dnssec-transition for the post-quantum transition, of
    which this document is the first step, instead of describing it here.
+   Regenerated the example allowlist output, which now includes
+   algorithm 19.
 
 Acknowledgments
 

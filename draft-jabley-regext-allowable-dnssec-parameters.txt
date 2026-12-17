@@ -110,7 +110,6 @@ Table of Contents
      B.2.  draft-jabley-regext-allowable-dnssec-parameters-01
      B.3.  draft-jabley-regext-allowable-dnssec-parameters-02
      B.4.  draft-jabley-regext-allowable-dnssec-parameters-03
-     B.5.  draft-jabley-regext-allowable-dnssec-parameters-03
    Acknowledgments
    Author's Address
 
@@ -279,7 +278,7 @@ Table of Contents
    32-octet digest; SHA-384 [RFC6605] produces a digest that is 48
    octets in size.  Codepoints that correspond to private-use digest
    types cannot be reliably accepted, since the requirements for storing
-   digest values from unknown functions can never be known with
+   digest values from unspecified functions can never be known with
    confidence.
 
    Some interfaces also require a registry to compute something itself.
@@ -337,7 +336,7 @@ Table of Contents
    A registrar SHOULD NOT apply restrictions beyond those applied by the
    registry for the domain name concerned.  A registrar is not expected
    to accept a value that the registry would reject, and can instead
-   report the registry's rejection to its customer.
+   report the registry's rejection to the registrant.
 
 5.2.  Values to Deny
 
@@ -756,7 +755,7 @@ Appendix A.  Example Allowlist Generator
 
 Appendix B.  Change History
 
-   This section should be removed before publication.
+   This section is intended to be removed before publication.
 
 B.1.  draft-jabley-regext-allowable-dnssec-parameters-00
 
@@ -794,14 +793,10 @@ B.4.  draft-jabley-regext-allowable-dnssec-parameters-03
    which this document is the first step, instead of describing it here.
    Regenerated the example allowlist output, which now includes
    algorithm 19.  Added a note on the use of AI tools in preparing the
-   document.
-
-B.5.  draft-jabley-regext-allowable-dnssec-parameters-03
-
-   Digest types marked "MUST NOT" for delegation in the IANA registry
-   are now rejected, so that registries do not publish SHA-1 DS records;
-   regenerated the example allowlist output accordingly.  Cited SSAC
-   report SAC137, which recommends the same policy for algorithm
+   document.  Digest types marked "MUST NOT" for delegation in the IANA
+   registry are now rejected, so that registries do not publish SHA-1 DS
+   records; regenerated the example allowlist output accordingly.  Cited
+   SSAC report SAC137, which recommends the same policy for algorithm
    numbers.
 
 Acknowledgments
@@ -813,13 +808,14 @@ Acknowledgments
    of accepting new digest types.  Karl Dyson provided helpful
    suggestions around timeliness of change processing.
 
-   Claude Code (Anthropic) was used in preparing this document: to
-   explore ideas, to research prior work, to check statements about
-   other documents and IANA registries, to check the document for
-   internal consistency, to rearrange text for clarity, and to draft and
-   edit text and example code as directed by the author.  Lumo (Lumo Max
-   2.0) was used for an independent review of the document before
-   submission.  The author reviewed the final text and is responsible
+   This document was prepared with the help of two AI tools.  Claude
+   Code (Anthropic) was used to explore ideas, to research prior work,
+   to check statements about other documents and IANA registries, and to
+   check the document for internal consistency.  Lumo (Lumo Max 2.0) was
+   used for an independent review of the document before submission.
+   The text and example code were written and edited by the author and
+   by both tools, and it is difficult to assess precisely how much each
+   contributed.  The author reviewed the final text and is responsible
    for its content.
 
 Author's Address

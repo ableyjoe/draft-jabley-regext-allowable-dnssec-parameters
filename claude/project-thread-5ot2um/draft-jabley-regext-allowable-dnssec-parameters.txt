@@ -140,18 +140,15 @@ Table of Contents
    The resulting uncertainty is felt most by DNS operators, which choose
    an algorithm once for many zones in many top-level domains, before
    any EPP transaction takes place.  [SAC137] (Recommendation 1)
-   describes the same problem, observes that accepting an algorithm
-   number for DS provisioning does not necessarily require implementing
-   the algorithm, and recommends that ICANN work with generic top-level
-   domain registries and registrars so that DS records can be
-   provisioned for any algorithm in [DNSKEY-IANA] not marked "MUST NOT"
-   for validation.  A DNS operator that cannot predict whether a
-   registry will accept a new algorithm risks leaving zones stuck
-   partway through an algorithm rollover, possibly unnoticed where DS
-   data are provisioned automatically.  Otherwise it can use only
-   algorithms that every relevant registry is known to accept, or sign
-   fewer zones.  Removing that uncertainty is a modest but real
-   reduction in the friction of deploying DNSSEC.
+   describes the same problem, and recommends that ICANN work with
+   generic top-level domain registries and registrars towards a similar
+   outcome.  A DNS operator that cannot predict whether a registry will
+   accept a new algorithm risks leaving zones stuck partway through an
+   algorithm rollover, possibly unnoticed where DS data are provisioned
+   automatically.  Otherwise it can use only algorithms that every
+   relevant registry is known to accept, or sign fewer zones.  Removing
+   that uncertainty is a modest but real reduction in the friction of
+   deploying DNSSEC.
 
    The IANA registries [DNSKEY-IANA] and [DS-IANA] already record which
    values are suitable for use with DNSSEC, and are updated as guidance
@@ -539,11 +536,8 @@ Table of Contents
    (Section 5.4), can prevent DNS operators and registrants from moving
    away from algorithms that are becoming weaker or from adopting new
    ones, prolonging exposure to the weaknesses that algorithm agility is
-   meant to address.  [SAC137] makes the same point, including the need
-   for a prompt move to a different algorithm, traditional or post-
-   quantum, if the one in use is no longer considered sufficiently
-   secure.  For post-quantum algorithms, the consequences of that delay
-   are discussed in [I-D.jabley-dnsop-pq-dnssec-transition].
+   meant to address.  For post-quantum algorithms, the consequences of
+   that delay are discussed in [I-D.jabley-dnsop-pq-dnssec-transition].
 
 8.  IANA Considerations
 

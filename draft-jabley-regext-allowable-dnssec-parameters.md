@@ -627,7 +627,8 @@ recommendations and the security considerations. Referred to
 draft-jabley-dnsop-pq-dnssec-transition for the post-quantum
 transition, of which this document is the first step, instead of
 describing it here. Regenerated the example allowlist output, which
-now includes algorithm 19.
+now includes algorithm 19. Added a note on the use of AI tools in
+preparing the document.
 
 
 # Acknowledgments
@@ -640,3 +641,10 @@ in the regext working group raised concerns about the operational
 wisdom of accepting new digest types. Karl Dyson provided helpful
 suggestions around timeliness of change processing.
 
+Claude Code (Anthropic) was used in preparing this document: to
+explore ideas, to research prior work, to check statements about
+other documents and IANA registries, to check the document for
+internal consistency, to rearrange text for clarity, and to draft
+and edit text and example code as directed by the author. Lumo Code
+was used for a further review before submission. The author reviewed
+the final text and is responsible for its content.

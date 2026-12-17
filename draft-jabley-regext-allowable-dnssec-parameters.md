@@ -385,8 +385,9 @@ An algorithm or digest type assigned under the Specification
 Required policy has the value "&#77;AY" in every column, and any other
 value requires Standards Action ({{Section 2.2 of RFC9904}}). Newly
 assigned algorithms are therefore likely to start at "&#77;AY". A DS
-RRset whose only algorithm has that requirement level therefore cannot be provisioned through CDS
-or CDNSKEY processing that follows {{RFC10026}}. The same document
+RRset whose only algorithm has that requirement level therefore
+cannot be provisioned through CDS or CDNSKEY processing that follows
+{{RFC10026}}. The same document
 notes that its checks need not be applied to DS data that are
 provisioned manually ({{Section 4.2.1 of RFC10026}}). The EPP DS
 data interface, and the recommendations in this document that apply
@@ -625,7 +626,8 @@ Shortened the introduction and removed repetition between the
 recommendations and the security considerations. Referred to
 draft-jabley-dnsop-pq-dnssec-transition for the post-quantum
 transition, of which this document is the first step, instead of
-describing it here.
+describing it here. Regenerated the example allowlist output, which
+now includes algorithm 19.
 
 
 # Acknowledgments

@@ -1265,6 +1265,9 @@ CDNSKEY processing.<a href="#section-abstract-1" class="pilcrow">¶</a></p>
               <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.11.2.4">
                 <p id="section-toc.1-1.11.2.4.1"><a href="#appendix-B.4" class="auto internal xref">B.4</a>.  <a href="#name-draft-jabley-regext-allowable-" class="internal xref">draft-jabley-regext-allowable-dnssec-parameters-03</a></p>
 </li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.11.2.5">
+                <p id="section-toc.1-1.11.2.5.1"><a href="#appendix-B.5" class="auto internal xref">B.5</a>.  <a href="#name-draft-jabley-regext-allowable-d" class="internal xref">draft-jabley-regext-allowable-dnssec-parameters-03</a></p>
+</li>
             </ul>
 </li>
           <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.12">
@@ -1303,7 +1306,13 @@ data for the new algorithms.<a href="#section-1-3" class="pilcrow">¶</a></p>
 using allowlists, whose contents, publication and maintenance vary.
 The resulting uncertainty is felt most by DNS operators, which choose
 an algorithm once for many zones in many top-level domains, before
-any EPP transaction takes place. A DNS operator that cannot predict
+any EPP transaction takes place. <span>[<a href="#SAC137" class="cite xref">SAC137</a>]</span> (Recommendation 1) describes
+the same problem, observes that accepting an algorithm number for DS
+provisioning does not necessarily require implementing the algorithm,
+and recommends that ICANN work with generic top-level domain registries
+and registrars so that DS records can be provisioned for any algorithm
+in <span>[<a href="#DNSKEY-IANA" class="cite xref">DNSKEY-IANA</a>]</span> not marked "MUST NOT" for validation. A DNS
+operator that cannot predict
 whether a registry will accept a new algorithm risks leaving zones
 stuck partway through an algorithm rollover, possibly unnoticed where
 DS data are provisioned automatically. Otherwise it can use only
@@ -1546,12 +1555,16 @@ unless its "Zone Signing" column in <span>[<a href="#DNSKEY-IANA" class="cite xr
 "Use for DNSSEC Validation" column is not "MUST NOT". This allows
 the values reserved for private algorithms.<a href="#section-5.2-1" class="pilcrow">¶</a></p>
 <p id="section-5.2-2">Registries and registrars <span class="bcp14">SHOULD</span> reject a <code>&lt;secDNS:digestType&gt;</code>
-value unless its "Use for DNSSEC Validation" column in <span>[<a href="#DS-IANA" class="cite xref">DS-IANA</a>]</span>
-contains a requirement level other than "MUST NOT". This does not
-allow values reserved for private use (see <a href="#implementation" class="auto internal xref">Section 4</a> for
-discussion).<a href="#section-5.2-2" class="pilcrow">¶</a></p>
+value unless its "Use for DNSSEC Delegation" and "Use for DNSSEC
+Validation" columns in <span>[<a href="#DS-IANA" class="cite xref">DS-IANA</a>]</span> both contain a requirement level
+other than "MUST NOT". The "Use for DNSSEC Delegation" column
+concerns the DS records that the registry itself publishes, so a
+registry following it does not publish DS records with a digest type
+that it is told not to use, such as SHA-1. This does not allow values
+reserved for private use (see <a href="#implementation" class="auto internal xref">Section 4</a> for discussion).<a href="#section-5.2-2" class="pilcrow">¶</a></p>
 <p id="section-5.2-3">These rules exclude values that are unassigned, cannot appear in
-DS records, or are no longer expected to be validated. DS data
+DS records, are not to be used in published DS records, or are no
+longer expected to be validated. DS data
 containing such values provide no security benefit and could suggest
 that a zone is protected when it is not, and rejecting them also
 catches errors in submitted data. The rules apply to the current
@@ -1745,11 +1758,16 @@ limited by the weakest algorithm and digest type in its DS data that
 validators still accept. Publishing DS data that use a weak algorithm
 or digest type alongside DS data that use a strong one does not
 preserve the strength of the stronger combination.<a href="#section-7.2-1" class="pilcrow">¶</a></p>
-<p id="section-7.2-2">The values denied in <a href="#deny" class="auto internal xref">Section 5.2</a> add no assurance. Values that are
-deprecated for signing or delegation but are still validated represent
-a greater risk. This document does not recommend rejecting them,
+<p id="section-7.2-2">The values denied in <a href="#deny" class="auto internal xref">Section 5.2</a> add no assurance. Algorithms that are
+deprecated for signing, and digest types that are discouraged but not
+forbidden for delegation, represent a greater risk while they are
+still validated. This document does not recommend rejecting them,
 since doing so would interfere with DNS operators and registrants
-who have not yet completed an algorithm rollover.  The risk of using
+who have not yet completed an algorithm rollover. A digest type marked
+"MUST NOT" for delegation is rejected (<a href="#deny" class="auto internal xref">Section 5.2</a>); a rollover never
+requires one, since a supported digest type can always be used
+instead, and DS data already using it are handled as described in
+<a href="#existing" class="auto internal xref">Section 5.3</a>.  The risk of using
 a weak algorithm or digest type falls mainly on the zone concerned
 and the zones beneath it.<a href="#section-7.2-2" class="pilcrow">¶</a></p>
 </section>
@@ -1776,9 +1794,11 @@ the delegation itself.<a href="#section-7.3-1" class="pilcrow">¶</a></p>
 (<a href="#current" class="auto internal xref">Section 5.4</a>), can prevent DNS operators and registrants from moving
 away from algorithms that are becoming weaker or from adopting new
 ones, prolonging exposure to the weaknesses that algorithm agility
-is meant to address. For post-quantum algorithms, the consequences
-of that delay are discussed in
-<span>[<a href="#I-D.jabley-dnsop-pq-dnssec-transition" class="cite xref">I-D.jabley-dnsop-pq-dnssec-transition</a>]</span>.<a href="#section-7.4-1" class="pilcrow">¶</a></p>
+is meant to address. <span>[<a href="#SAC137" class="cite xref">SAC137</a>]</span> makes the same point, including the
+need for a prompt move to a different algorithm, traditional or
+post-quantum, if the one in use is no longer considered sufficiently
+secure. For post-quantum algorithms, the consequences of that delay
+are discussed in <span>[<a href="#I-D.jabley-dnsop-pq-dnssec-transition" class="cite xref">I-D.jabley-dnsop-pq-dnssec-transition</a>]</span>.<a href="#section-7.4-1" class="pilcrow">¶</a></p>
 </section>
 </div>
 </section>
@@ -1900,8 +1920,12 @@ of that delay are discussed in
 <span class="refAuthor">Thomassen, P.</span>, <span class="refTitle">"Clarifications on CDS/CDNSKEY and CSYNC Consistency"</span>, <span class="seriesInfo">RFC 9975</span>, <span class="seriesInfo">DOI 10.17487/RFC9975</span>, <time datetime="2026-05" class="refDate">May 2026</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc9975">https://www.rfc-editor.org/rfc/rfc9975</a>&gt;</span>. </dd>
 <dd class="break"></dd>
 <dt id="RFC10026">[RFC10026]</dt>
-      <dd>
+        <dd>
 <span class="refAuthor">Sheng, S.</span> and <span class="refAuthor">P. Thomassen</span>, <span class="refTitle">"Operational Recommendations for DNSSEC Delegation Signer (DS) Automation"</span>, <span class="seriesInfo">BCP 246</span>, <span class="seriesInfo">RFC 10026</span>, <span class="seriesInfo">DOI 10.17487/RFC10026</span>, <time datetime="2026-07" class="refDate">July 2026</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc10026">https://www.rfc-editor.org/rfc/rfc10026</a>&gt;</span>. </dd>
+<dd class="break"></dd>
+<dt id="SAC137">[SAC137]</dt>
+      <dd>
+<span class="refAuthor">ICANN Security and Stability Advisory Committee</span>, <span class="refTitle">"Preparing DNSSEC for Post-Quantum Cryptography"</span>, <span class="refContent">SSAC Report SAC137</span>, <time datetime="2026-12-11" class="refDate">11 December 2026</time>, <span>&lt;<a href="https://itp.cdn.icann.org/en/files/publications/sac-137-11-12-2026-en.pdf">https://itp.cdn.icann.org/en/files/publications/sac-137-11-12-2026-en.pdf</a>&gt;</span>. </dd>
 <dd class="break"></dd>
 </dl>
 </section>
@@ -1951,9 +1975,10 @@ def alg_ok(r):
 
 
 def digest_ok(r):
-    # "Use for DNSSEC Validation" contains a requirement level
-    # other than "MUST NOT"
-    return col(r, "usevalid") not in ("", "MUST NOT")
+    # "Use for DNSSEC Delegation" and "Use for DNSSEC Validation"
+    # both contain a requirement level other than "MUST NOT"
+    return all(col(r, c) not in ("", "MUST NOT")
+               for c in ("usedeleg", "usevalid"))
 
 
 def allowlist(name, number, ok):
@@ -1991,7 +2016,7 @@ reformatted here for brevity:<a href="#appendix-A-3" class="pilcrow">¶</a></p>
   },
   "secDNS:digestType": {
     "updated": "2026-01-13",
-    "allow": [1, 2, 4, 5, 6]
+    "allow": [2, 4, 5, 6]
   }
 }
 </pre><a href="#appendix-A-4" class="pilcrow">¶</a>
@@ -2057,6 +2082,18 @@ now includes algorithm 19. Added a note on the use of AI tools in
 preparing the document.<a href="#appendix-B.4-1" class="pilcrow">¶</a></p>
 </section>
 </div>
+<div id="draft-jabley-regext-allowable-dnssec-parameters-03-1">
+<section id="appendix-B.5">
+        <h3 id="name-draft-jabley-regext-allowable-d">
+<a href="#appendix-B.5" class="section-number selfRef">B.5. </a><a href="#name-draft-jabley-regext-allowable-d" class="section-name selfRef">draft-jabley-regext-allowable-dnssec-parameters-03</a>
+        </h3>
+<p id="appendix-B.5-1">Digest types marked "MUST NOT" for delegation in the IANA
+registry are now rejected, so that registries do not publish SHA-1
+DS records; regenerated the example allowlist output accordingly.
+Cited SSAC report SAC137, which recommends the same policy for
+algorithm numbers.<a href="#appendix-B.5-1" class="pilcrow">¶</a></p>
+</section>
+</div>
 </section>
 </div>
 <div id="acknowledgments">
@@ -2071,12 +2108,12 @@ in the regext working group raised concerns about the operational
 wisdom of accepting new digest types. Karl Dyson provided helpful
 suggestions around timeliness of change processing.<a href="#appendix-C-1" class="pilcrow">¶</a></p>
 <p id="appendix-C-2">Claude Code (Anthropic) was used in preparing this document: to
-explore ideas, to research prior work, to check statements about
-other documents and IANA registries, to check the document for
-internal consistency, to rearrange text for clarity, and to draft
-and edit text and example code as directed by the author. Lumo Code
-was used for a further review before submission. The author reviewed
-the final text and is responsible for its content.<a href="#appendix-C-2" class="pilcrow">¶</a></p>
+explore ideas, to research prior work, to check statements about other
+documents and IANA registries, to check the document for internal
+consistency, to rearrange text for clarity, and to draft and edit text
+and example code as directed by the author. Lumo (Lumo Max 2.0) was
+used for an independent review of the document before submission. The
+author reviewed the final text and is responsible for its content.<a href="#appendix-C-2" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="authors-addresses">
